@@ -1,0 +1,44 @@
+%% AIRE Build — Artifact Lifecycle and Dependency Graph
+%% Shows how key artifacts flow through Discovery, Build Cycles, and Deployment.
+
+flowchart TD
+    classDef discovery fill:#FCFCD3,stroke:#D4D03A,stroke-width:2px,color:#1B242B
+    classDef build fill:#DFF3F8,stroke:#80DBEB,stroke-width:2px,color:#1B242B
+    classDef deploy fill:#EAF7F3,stroke:#6CC4B0,stroke-width:2px,color:#1B242B
+    classDef container fill:#F4FBFC,stroke:#C8E8EF,stroke-width:1px,color:#1B242B
+
+    subgraph Discovery["Discovery Phase"]
+        PV["Project Vision"]:::discovery
+        UP["UI Prototype"]:::discovery
+        FS["Functional Scope"]:::discovery
+        ARCH["Architecture"]:::discovery
+    end
+
+    subgraph BuildCycle["Build Cycle"]
+        CP["Cycle Plan"]:::build
+        CODE["Working Code"]:::build
+        TESTS["Test Suite"]:::build
+        DOCS["Updated Artifacts"]:::build
+    end
+
+    subgraph Deployment["Deployment"]
+        REL["Release Notes"]:::build
+        PROD["Production Code"]:::deploy
+        METRICS["Delivery Metrics"]:::deploy
+    end
+
+    PV --> CP
+    UP --> CP
+    FS --> CP
+    ARCH --> CODE
+    CP --> CODE
+    CP --> TESTS
+    CODE --> DOCS
+    CODE --> REL
+    TESTS --> REL
+    DOCS --> |"Refined each cycle"| CP
+    REL --> PROD
+    PROD --> METRICS
+    METRICS --> |"Lessons learned"| CP
+
+    class Discovery,BuildCycle,Deployment container

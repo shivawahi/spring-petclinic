@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AIRE Build — Discovery Workshop Daily Schedule
+  NEW diagram showing parallel Principal Team and Stakeholder activities
+  across a typical discovery workshop day.
+-->
+<svg viewBox="0 0 800 394" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif" role="img" aria-label="Discovery Workshop Daily Schedule: morning sessions together with stakeholders, afternoon parallel work for Principal Team and Stakeholders">
+
+  <!-- Background -->
+  <rect width="800" height="394" fill="#FFFFFF" rx="4"/>
+
+  <!-- Title -->
+  <text x="400" y="30" font-size="16" fill="#1B242B" text-anchor="middle" font-weight="700">Discovery Workshop — Daily Schedule</text>
+
+  <!-- Time axis header -->
+  <rect x="130" y="50" width="640" height="28" rx="4" fill="#1B242B"/>
+  <text x="270" y="69" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="600">Morning (Together)</text>
+  <text x="570" y="69" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="600">Afternoon (Parallel)</text>
+  <line x1="450" y1="50" x2="450" y2="78" stroke="#4A5568" stroke-width="1"/>
+
+  <!-- Row labels -->
+  <text x="65" y="132" font-size="12" fill="#1B242B" text-anchor="middle" font-weight="700">Principal Team</text>
+  <text x="65" y="148" font-size="10" fill="#4A5568" text-anchor="middle">+ Stakeholders</text>
+
+  <text x="65" y="249" font-size="12" fill="#1B242B" text-anchor="middle" font-weight="700">Principal Team</text>
+  <text x="65" y="265" font-size="10" fill="#4A5568" text-anchor="middle">(only)</text>
+
+  <text x="65" y="339" font-size="12" fill="#1B242B" text-anchor="middle" font-weight="700">Stakeholders</text>
+  <text x="65" y="355" font-size="10" fill="#4A5568" text-anchor="middle">(only)</text>
+
+  <!-- Horizontal dividers -->
+  <line x1="130" y1="209" x2="770" y2="209" stroke="#E5E7EB" stroke-width="1"/>
+  <line x1="130" y1="299" x2="770" y2="299" stroke="#E5E7EB" stroke-width="1"/>
+
+  <!-- Morning blocks (full width, together) -->
+  <rect x="140" y="95" width="90" height="44" rx="6" fill="#FCFCD3" stroke="#D4D03A" stroke-width="1.5"/>
+  <text x="185" y="114" font-size="10" fill="#1B242B" text-anchor="middle" font-weight="600">Review &amp;</text>
+  <text x="185" y="128" font-size="10" fill="#1B242B" text-anchor="middle" font-weight="600">Confirm Agenda</text>
+
+  <rect x="240" y="95" width="90" height="44" rx="6" fill="#DFF3F8" stroke="#80DBEB" stroke-width="1.5"/>
+  <text x="285" y="114" font-size="10" fill="#1B242B" text-anchor="middle" font-weight="600">Create UI</text>
+  <text x="285" y="128" font-size="10" fill="#1B242B" text-anchor="middle" font-weight="600">Prototype</text>
+
+  <rect x="340" y="95" width="100" height="44" rx="6" fill="#DFF3F8" stroke="#80DBEB" stroke-width="1.5"/>
+  <text x="390" y="114" font-size="10" fill="#1B242B" text-anchor="middle" font-weight="600">Stakeholder</text>
+  <text x="390" y="128" font-size="10" fill="#1B242B" text-anchor="middle" font-weight="600">Review</text>
+
+  <!-- Morning wrap-up block — expanded to two lines -->
+  <rect x="140" y="150" width="300" height="44" rx="4" fill="#EAF7F3" stroke="#6CC4B0" stroke-width="1"/>
+  <text x="290" y="167" font-size="10" fill="#1B242B" text-anchor="middle" font-weight="600">Morning Wrap-Up</text>
+  <text x="290" y="182" font-size="9" fill="#4A5568" text-anchor="middle">Agree priorities · identify gaps · confirm afternoon plan</text>
+
+  <!-- Afternoon — Principal Team row -->
+  <rect x="460" y="224" width="140" height="44" rx="6" fill="#DFF3F8" stroke="#80DBEB" stroke-width="1.5"/>
+  <text x="530" y="243" font-size="10" fill="#1B242B" text-anchor="middle" font-weight="600">Prototype Refinement</text>
+  <text x="530" y="257" font-size="10" fill="#4A5568" text-anchor="middle">&amp; Code Development</text>
+
+  <rect x="610" y="224" width="100" height="44" rx="6" fill="#DFF3F8" stroke="#80DBEB" stroke-width="1.5"/>
+  <text x="660" y="243" font-size="10" fill="#1B242B" text-anchor="middle" font-weight="600">Open Items</text>
+  <text x="660" y="257" font-size="10" fill="#4A5568" text-anchor="middle">&amp; Documentation</text>
+
+  <!-- Afternoon — Stakeholder row -->
+  <rect x="460" y="314" width="140" height="44" rx="6" fill="#FCFCD3" stroke="#D4D03A" stroke-width="1.5"/>
+  <text x="530" y="333" font-size="10" fill="#1B242B" text-anchor="middle" font-weight="600">Research &amp;</text>
+  <text x="530" y="347" font-size="10" fill="#1B242B" text-anchor="middle" font-weight="600">Preparation</text>
+
+  <rect x="610" y="314" width="100" height="44" rx="6" fill="#EAF7F3" stroke="#6CC4B0" stroke-width="1.5"/>
+  <text x="660" y="333" font-size="10" fill="#1B242B" text-anchor="middle" font-weight="600">Wrap-Up</text>
+  <text x="660" y="347" font-size="10" fill="#4A5568" text-anchor="middle">Notes &amp; Feedback</text>
+
+  <!-- Flow arrows -->
+  <line x1="440" y1="117" x2="455" y2="117" stroke="#4A5568" stroke-width="1.5" stroke-dasharray="3,2"/>
+
+</svg>

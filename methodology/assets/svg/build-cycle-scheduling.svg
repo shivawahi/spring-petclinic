@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AIRE Build — Build Cycle Scheduling Timeline
+  Recreated from build-cycle-scheduling.png as crisp SVG.
+  Shows Discovery -> monthly Build Cycles -> Prod Deployments.
+-->
+<svg viewBox="0 0 820 200" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif" role="img" aria-label="Build Cycle Scheduling: Discovery followed by monthly Build Cycles with Production Deployments">
+
+  <!-- Background -->
+  <rect width="820" height="200" fill="#FFFFFF" rx="4"/>
+
+  <!-- Month headers -->
+  <text x="265" y="28" font-size="12" fill="#4A5568" text-anchor="middle">Month 1</text>
+  <text x="395" y="28" font-size="12" fill="#4A5568" text-anchor="middle">Month 2</text>
+  <text x="560" y="28" font-size="12" fill="#4A5568" text-anchor="middle">Month 3</text>
+  <text x="695" y="28" font-size="12" fill="#4A5568" text-anchor="middle">Month 4</text>
+
+  <!-- Month dividers -->
+  <line x1="200" y1="16" x2="200" y2="180" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="330" y1="16" x2="330" y2="180" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="460" y1="16" x2="460" y2="180" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="630" y1="16" x2="630" y2="180" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- Discovery box -->
+  <rect x="30" y="55" width="140" height="44" rx="6" fill="#FCFCD3" stroke="#D4D03A" stroke-width="2"/>
+  <text x="100" y="82" font-size="13" fill="#1B242B" text-anchor="middle" font-weight="600">Discovery</text>
+
+  <!-- Build Cycle boxes -->
+  <rect x="210" y="55" width="110" height="44" rx="6" fill="#DFF3F8" stroke="#80DBEB" stroke-width="2"/>
+  <text x="265" y="82" font-size="12" fill="#1B242B" text-anchor="middle" font-weight="600">Build Cycle</text>
+
+  <rect x="340" y="55" width="110" height="44" rx="6" fill="#DFF3F8" stroke="#80DBEB" stroke-width="2"/>
+  <text x="395" y="82" font-size="12" fill="#1B242B" text-anchor="middle" font-weight="600">Build Cycle</text>
+
+  <rect x="500" y="55" width="110" height="44" rx="6" fill="#EAF7F3" stroke="#6CC4B0" stroke-width="2"/>
+  <text x="555" y="82" font-size="12" fill="#1B242B" text-anchor="middle" font-weight="600">Build Cycle</text>
+
+  <rect x="635" y="55" width="110" height="44" rx="6" fill="#EAF7F3" stroke="#6CC4B0" stroke-width="2"/>
+  <text x="690" y="82" font-size="12" fill="#1B242B" text-anchor="middle" font-weight="600">Build Cycle</text>
+
+  <!-- Deployment arrows -->
+  <line x1="330" y1="99" x2="330" y2="145" stroke="#1B242B" stroke-width="2"/>
+  <polygon points="325,145 330,155 335,145" fill="#1B242B"/>
+  <text x="330" y="175" font-size="11" fill="#1B242B" text-anchor="middle" font-weight="600">Prod Deployment</text>
+
+  <line x1="630" y1="99" x2="630" y2="145" stroke="#1B242B" stroke-width="2"/>
+  <polygon points="625,145 630,155 635,145" fill="#1B242B"/>
+  <text x="630" y="175" font-size="11" fill="#1B242B" text-anchor="middle" font-weight="600">Prod Deployment</text>
+
+  <!-- Flow arrows between boxes -->
+  <line x1="170" y1="77" x2="207" y2="77" stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="320" y1="77" x2="337" y2="77" stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="450" y1="77" x2="497" y2="77" stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="610" y1="77" x2="632" y2="77" stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+
+  <defs>
+    <marker id="arr" markerWidth="6" markerHeight="4" refX="6" refY="2" orient="auto">
+      <path d="M0,0 L6,2 L0,4" fill="#4A5568"/>
+    </marker>
+  </defs>
+
+</svg>

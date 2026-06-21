@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AIRE Build — The Layered Team Model
+  Hand-crafted SVG. Follows 3Pillar diagram style guide:
+    Colors: #1B242B text/headers  #DFF3F8/#80DBEB continuous layer (primary)
+            #EAF7F3/#6CC4B0 extended team (secondary)
+            #FCFCD3/#D4D03A client/stakeholders (tertiary)
+    Font:   Helvetica Neue, Arial, sans-serif
+    Edges:  #4A5568, 2px solid
+  Layout:   720 × 570  ·  24px side margins  ·  672px content width
+    Top-down hierarchy: Client → Principal Team → fork → support layers
+    Two-column support: w=328, gap=16  (2×328 + 16 = 672)
+  ASCII source:   concentric-team-model.ascii.md
+-->
+<svg viewBox="0 0 720 570" xmlns="http://www.w3.org/2000/svg"
+     font-family="Helvetica Neue, Arial, sans-serif"
+     role="img" aria-label="The Layered Team Model: Client/Stakeholders communicate directly with the Principal Team, which governs two optional support layers — the Extended Team and the Continuous Layer. The Continuous Layer includes both technical operations and optional governance operations (LCM, PDM, Client Partner). Authority flows down from the Principal Team; support layers propose and report, the Principal Team decides.">
+
+  <rect width="720" height="570" fill="#FFFFFF" rx="4"/>
+
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#4A5568"/>
+    </marker>
+  </defs>
+
+  <!-- ═══════════════════════════════════════════════════════
+       TITLE
+       ═══════════════════════════════════════════════════════ -->
+  <text x="360" y="24" font-size="15" font-weight="700" fill="#1B242B" text-anchor="middle">The Layered Team Model</text>
+
+  <!-- ═══════════════════════════════════════════════════════
+       CLIENT / STAKEHOLDERS (top banner — tertiary)
+       y=40  h=44  bottom=84
+       ═══════════════════════════════════════════════════════ -->
+  <rect x="24" y="40" width="672" height="44" rx="8"
+        fill="#FCFCD3" stroke="#D4D03A" stroke-width="2"/>
+  <text x="360" y="58" font-size="12" font-weight="700"
+        fill="#1B242B" text-anchor="middle">CLIENT / STAKEHOLDERS</text>
+  <text x="360" y="74" font-size="10"
+        fill="#4A5568" text-anchor="middle">workshops, sign-off, ROI review</text>
+
+  <!-- Arrow ↓ Client → Principal Team  84→108 -->
+  <line x1="360" y1="84" x2="360" y2="105"
+        stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PRINCIPAL TEAM (core — dark, full width, prominent)
+       y=110  h=130  bottom=240
+       ═══════════════════════════════════════════════════════ -->
+  <rect x="24" y="110" width="672" height="130" rx="8" fill="#1B242B"/>
+  <text x="360" y="136" font-size="14" font-weight="700"
+        fill="#FFFFFF" text-anchor="middle">PRINCIPAL TEAM (Core)</text>
+  <text x="360" y="154" font-size="10"
+        fill="#A0AEC0" text-anchor="middle">3 Principals — Product · Design · Engineering</text>
+
+  <!-- Divider -->
+  <line x1="48" y1="164" x2="672" y2="164" stroke="#4A5568" stroke-width="1"/>
+
+  <!-- Owns list -->
+  <text x="360" y="184" font-size="10" fill="#E2E8F0" text-anchor="middle">Direction · Acceptance · Client relationship · Governance · ROI capture · Artifact sign-off</text>
+
+  <!-- Divider -->
+  <line x1="48" y1="196" x2="672" y2="196" stroke="#4A5568" stroke-width="1"/>
+
+  <!-- Invariant + cadence -->
+  <text x="360" y="216" font-size="10" font-weight="600"
+        fill="#FFFFFF" text-anchor="middle">Always present. Cannot be replaced or bypassed.</text>
+  <text x="360" y="232" font-size="10"
+        fill="#A0AEC0" text-anchor="middle">Cadence: episodic (Build Cycles)</text>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FORK: Principal Team → two support layers
+       Vertical 240→256, horizontal bar, two branches down
+       Left center: 188   Right center: 532
+       ═══════════════════════════════════════════════════════ -->
+  <line x1="360" y1="240" x2="360" y2="256"
+        stroke="#4A5568" stroke-width="2"/>
+  <!-- Horizontal bar -->
+  <line x1="188" y1="256" x2="532" y2="256"
+        stroke="#4A5568" stroke-width="2"/>
+  <!-- Left branch ↓ -->
+  <line x1="188" y1="256" x2="188" y2="275"
+        stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+  <!-- Right branch ↓ -->
+  <line x1="532" y1="256" x2="532" y2="275"
+        stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Label on fork -->
+  <text x="360" y="270" font-size="9" fill="#718096" text-anchor="middle" font-style="italic">governs</text>
+
+  <!-- ═══════════════════════════════════════════════════════
+       EXTENDED TEAM (left column — secondary teal)
+       x=24  w=328  y=280  h=250  bottom=530
+       ═══════════════════════════════════════════════════════ -->
+  <rect x="24" y="280" width="328" height="250" rx="6"
+        fill="#EAF7F3" stroke="#6CC4B0" stroke-width="2"/>
+  <text x="188" y="302" font-size="12" font-weight="700"
+        fill="#1B242B" text-anchor="middle">EXTENDED TEAM (Optional)</text>
+
+  <!-- Three sub-sections: humans, AI Principal, agents -->
+  <text x="52" y="326" font-size="10" font-weight="600" fill="#4A5568">Additional humans</text>
+  <text x="52" y="344" font-size="9" fill="#718096">Developers</text>
+  <text x="52" y="358" font-size="9" fill="#718096">Specialists (QA, security, data)</text>
+  <text x="52" y="372" font-size="9" fill="#718096">Analysts</text>
+  <text x="52" y="386" font-size="9" fill="#718096">Operations</text>
+
+  <text x="210" y="326" font-size="10" font-weight="600" fill="#4A5568">AI Principal (enablement)</text>
+  <text x="210" y="344" font-size="9" fill="#718096">AI tooling &amp; environment</text>
+  <text x="210" y="358" font-size="9" fill="#718096">Context &amp; prompt libraries</text>
+  <text x="210" y="372" font-size="9" fill="#718096">Workflow optimization</text>
+
+  <line x1="44" y1="390" x2="332" y2="390"
+        stroke="#6CC4B0" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <text x="52" y="408" font-size="10" font-weight="600" fill="#4A5568">Agent extensions</text>
+  <text x="52" y="424" font-size="9" fill="#718096">Code review</text>
+  <text x="150" y="424" font-size="9" fill="#718096">Test generation</text>
+  <text x="260" y="424" font-size="9" fill="#718096">Documentation</text>
+
+  <!-- Divider + constraint -->
+  <line x1="44" y1="438" x2="332" y2="438"
+        stroke="#6CC4B0" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="188" y="456" font-size="9" fill="#4A5568" text-anchor="middle">Cadence: task-driven</text>
+  <text x="188" y="472" font-size="9" font-weight="600"
+        fill="#4A5568" text-anchor="middle" font-style="italic">Principals review and accept all outputs.</text>
+
+  <text x="188" y="514" font-size="8" fill="#6CC4B0" text-anchor="middle">↑ proposes to Principal Team</text>
+
+  <!-- ═══════════════════════════════════════════════════════
+       CONTINUOUS LAYER (right column — primary blue)
+       x=368  w=328  y=280  h=250  bottom=530
+       ═══════════════════════════════════════════════════════ -->
+  <rect x="368" y="280" width="328" height="250" rx="6"
+        fill="#DFF3F8" stroke="#80DBEB" stroke-width="2"/>
+  <text x="532" y="302" font-size="12" font-weight="700"
+        fill="#1B242B" text-anchor="middle">CONTINUOUS LAYER (Optional)</text>
+
+  <!-- Technical operations sub-header -->
+  <text x="396" y="324" font-size="10" font-weight="600" fill="#4A5568">Technical operations</text>
+  <text x="396" y="342" font-size="9" fill="#718096">CI/CD pipelines</text>
+  <text x="396" y="356" font-size="9" fill="#718096">Security scanning</text>
+  <text x="396" y="370" font-size="9" fill="#718096">Regression testing</text>
+
+  <text x="540" y="342" font-size="9" fill="#718096">Dependency monitoring</text>
+  <text x="540" y="356" font-size="9" fill="#718096">Uptime monitoring</text>
+  <text x="540" y="370" font-size="9" fill="#718096">Data quality checks</text>
+
+  <!-- Governance operations sub-header -->
+  <line x1="388" y1="382" x2="676" y2="382"
+        stroke="#80DBEB" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="396" y="400" font-size="10" font-weight="600" fill="#4A5568">Governance operations (scales with engagement)</text>
+  <text x="396" y="418" font-size="9" fill="#718096">LCM / PDM — status reporting</text>
+  <text x="396" y="432" font-size="9" fill="#718096">Client Partner — account health</text>
+  <text x="396" y="446" font-size="9" fill="#718096">Budget tracking, comm plans</text>
+
+  <!-- Divider + constraint -->
+  <line x1="388" y1="458" x2="676" y2="458"
+        stroke="#80DBEB" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="532" y="476" font-size="9" fill="#4A5568" text-anchor="middle">Cadence: continuous, policy-driven</text>
+  <text x="532" y="492" font-size="9" font-weight="600"
+        fill="#4A5568" text-anchor="middle" font-style="italic">Produces reports. Never makes decisions.</text>
+
+  <text x="532" y="514" font-size="8" fill="#80DBEB" text-anchor="middle">↑ reports to Principal Team</text>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER — callout strip
+       ═══════════════════════════════════════════════════════ -->
+  <rect x="24" y="540" width="672" height="20" rx="4"
+        fill="#FCFCD3" stroke="#D4D03A" stroke-width="1"/>
+  <text x="360" y="554" font-size="9" font-weight="600"
+        fill="#1B242B" text-anchor="middle">Client ↔ Principal Team is the primary relationship. Support layers never bypass it.</text>
+
+</svg>

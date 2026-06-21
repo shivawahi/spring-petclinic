@@ -1,0 +1,121 @@
+<svg viewBox="0 0 860 348" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif" role="img" aria-label="Downstream Sync Governance: the aire-build template repo propagates must-sync files including review culture and methodology standards to all downstream client repos via three sync categories">
+
+  <!-- White background — ensures readability in both light and dark mode -->
+  <rect width="860" height="348" fill="#FFFFFF"/>
+  <!-- TITLE -->
+  <text x="430" y="20" font-size="14" font-weight="700" fill="#1B242B" text-anchor="middle">Downstream Sync Governance Model</text>
+
+  <!-- ═══════════════════════════════════════════════════
+       TEMPLATE REPO BOX (left)
+       x=15, y=36, w=112, h=236
+       ═══════════════════════════════════════════════════ -->
+  <rect x="15" y="36" width="112" height="236" rx="5" fill="#1B242B"/>
+  <text x="71" y="62" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">aire-build</text>
+  <text x="71" y="78" font-size="9" fill="#A0AEC0" text-anchor="middle">template repo</text>
+  <line x1="25" y1="88" x2="117" y2="88" stroke="#4A5568" stroke-width="1"/>
+  <text x="71" y="104" font-size="8" fill="#718096" text-anchor="middle">3PillarGlobal/</text>
+  <text x="71" y="117" font-size="8" fill="#718096" text-anchor="middle">aire-build</text>
+  <line x1="25" y1="128" x2="117" y2="128" stroke="#4A5568" stroke-width="1"/>
+  <text x="71" y="144" font-size="8" fill="#A0AEC0" text-anchor="middle">methodology/</text>
+  <text x="71" y="157" font-size="8" fill="#A0AEC0" text-anchor="middle">.ai/rules/</text>
+  <text x="71" y="170" font-size="8" fill="#A0AEC0" text-anchor="middle">security/</text>
+  <text x="71" y="183" font-size="8" fill="#A0AEC0" text-anchor="middle">.github/workflows/</text>
+  <text x="71" y="196" font-size="8" fill="#A0AEC0" text-anchor="middle">README.md</text>
+  <text x="71" y="209" font-size="8" fill="#A0AEC0" text-anchor="middle">AGENTS.md</text>
+  <text x="71" y="222" font-size="8" fill="#A0AEC0" text-anchor="middle">build-cycles/</text>
+  <text x="71" y="235" font-size="8" fill="#A0AEC0" text-anchor="middle">discovery/</text>
+  <text x="71" y="248" font-size="8" fill="#A0AEC0" text-anchor="middle">solution/</text>
+
+  <!-- ═══════════════════════════════════════════════════
+       SYNC CATEGORY LANES (center)
+       x=147, y=36, w=562
+       Three lanes, each h=72 with 6px gaps
+       must-sync: y=36
+       customize: y=114
+       scaffold-only: y=192
+       ═══════════════════════════════════════════════════ -->
+
+  <!-- ── must-sync lane (y=36, h=72) ── -->
+  <rect x="147" y="36" width="562" height="72" rx="4" fill="#EAF7F3" stroke="#6CC4B0" stroke-width="1.5"/>
+  <!-- Category label -->
+  <rect x="147" y="36" width="100" height="72" rx="4" fill="#C5E8E1" stroke="#6CC4B0" stroke-width="1.5"/>
+  <text x="197" y="68" font-size="10" font-weight="700" fill="#1B242B" text-anchor="middle">must-sync</text>
+  <text x="197" y="82" font-size="8" fill="#4A5568" text-anchor="middle">always applied</text>
+  <!-- File list -->
+  <text x="261" y="55" font-size="9" font-weight="700" fill="#1B242B">methodology/  ·  .ai/rules/  ·  security/  ·  .github/workflows/</text>
+  <text x="261" y="71" font-size="9" fill="#4A5568">Always accept upstream updates — these are the living standards for every engagement.</text>
+  <!-- review-culture.md callout -->
+  <rect x="261" y="79" width="310" height="20" rx="3" fill="#FFFFFF" stroke="#6CC4B0" stroke-width="1"/>
+  <text x="272" y="93" font-size="8.5" fill="#1B242B">★  methodology/review-culture.md  — governance anchor</text>
+
+  <!-- Arrow: template → must-sync (solid) -->
+  <line x1="127" y1="72" x2="141" y2="72" stroke="#4A5568" stroke-width="2"/>
+  <polygon points="138,68 148,72 138,76" fill="#4A5568"/>
+
+  <!-- ── customize lane (y=114, h=72) ── -->
+  <rect x="147" y="114" width="562" height="72" rx="4" fill="#FFFEF0" stroke="#D4D03A" stroke-width="1.5"/>
+  <rect x="147" y="114" width="100" height="72" rx="4" fill="#FCFCD3" stroke="#D4D03A" stroke-width="1.5"/>
+  <text x="197" y="146" font-size="10" font-weight="700" fill="#1B242B" text-anchor="middle">customize</text>
+  <text x="197" y="160" font-size="8" fill="#4A5568" text-anchor="middle">review diffs</text>
+  <!-- File list -->
+  <text x="261" y="133" font-size="9" font-weight="700" fill="#1B242B">README.md  ·  AGENTS.md  ·  context-house/**</text>
+  <text x="261" y="149" font-size="9" fill="#4A5568">Review diffs carefully — template may have useful additions, but project-specific</text>
+  <text x="261" y="162" font-size="9" fill="#4A5568">changes take priority.</text>
+  <!-- Arrow: template → customize (dashed) -->
+  <line x1="127" y1="150" x2="141" y2="150" stroke="#4A5568" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="138,146 148,150 138,154" fill="#4A5568"/>
+
+  <!-- ── scaffold-only lane (y=192, h=72) ── -->
+  <rect x="147" y="192" width="562" height="72" rx="4" fill="#F7FAFC" stroke="#CBD5E0" stroke-width="1.5"/>
+  <rect x="147" y="192" width="100" height="72" rx="4" fill="#EDF2F7" stroke="#CBD5E0" stroke-width="1.5"/>
+  <text x="197" y="224" font-size="10" font-weight="700" fill="#4A5568" text-anchor="middle">scaffold-only</text>
+  <text x="197" y="238" font-size="8" fill="#718096" text-anchor="middle">project-owned</text>
+  <!-- File list -->
+  <text x="261" y="211" font-size="9" font-weight="700" fill="#4A5568">build-cycles/**  ·  discovery/**  ·  solution/**</text>
+  <text x="261" y="227" font-size="9" fill="#718096">Project team owns these after repo creation. Template never pushes</text>
+  <text x="261" y="240" font-size="9" fill="#718096">meaningful updates to scaffold-only files.</text>
+  <!-- No-sync indicator -->
+  <text x="127" y="232" font-size="13" font-weight="700" fill="#CBD5E0" text-anchor="middle">—</text>
+
+  <!-- ═══════════════════════════════════════════════════
+       ARROWS FROM LANES TO DOWNSTREAM
+       ═══════════════════════════════════════════════════ -->
+  <!-- must-sync → downstream (solid) -->
+  <line x1="709" y1="72" x2="726" y2="72" stroke="#4A5568" stroke-width="2"/>
+  <polygon points="722,68 732,72 722,76" fill="#4A5568"/>
+  <!-- customize → downstream (dashed) -->
+  <line x1="709" y1="150" x2="726" y2="150" stroke="#4A5568" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="722,146 732,150 722,154" fill="#4A5568"/>
+  <!-- scaffold-only: no arrow (stop here) -->
+  <text x="718" y="232" font-size="13" font-weight="700" fill="#CBD5E0" text-anchor="middle">—</text>
+
+  <!-- ═══════════════════════════════════════════════════
+       DOWNSTREAM REPO BOX (right)
+       x=732, y=36, w=113, h=152 (covers must-sync + customize only)
+       ═══════════════════════════════════════════════════ -->
+  <rect x="732" y="36" width="113" height="152" rx="5" fill="#1B242B"/>
+  <text x="788" y="62" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">client project</text>
+  <text x="788" y="76" font-size="9" fill="#A0AEC0" text-anchor="middle">downstream repo</text>
+  <line x1="742" y1="86" x2="835" y2="86" stroke="#4A5568" stroke-width="1"/>
+  <text x="788" y="102" font-size="8" fill="#6CC4B0" text-anchor="middle">✓ must-sync applied</text>
+  <text x="788" y="116" font-size="8" fill="#A0AEC0" text-anchor="middle">review culture</text>
+  <text x="788" y="129" font-size="8" fill="#A0AEC0" text-anchor="middle">security rules</text>
+  <text x="788" y="142" font-size="8" fill="#A0AEC0" text-anchor="middle">AI configs</text>
+  <line x1="742" y1="152" x2="835" y2="152" stroke="#4A5568" stroke-width="1"/>
+  <text x="788" y="168" font-size="8" fill="#D4D03A" text-anchor="middle">⚑ customize reviewed</text>
+  <text x="788" y="181" font-size="8" fill="#A0AEC0" text-anchor="middle">&amp; merged selectively</text>
+
+  <!-- ×N downstream callout -->
+  <text x="788" y="215" font-size="8" fill="#718096" text-anchor="middle" font-style="italic">× N downstream repos</text>
+  <text x="788" y="228" font-size="8" fill="#718096" text-anchor="middle" font-style="italic">inherit the same</text>
+  <text x="788" y="241" font-size="8" fill="#718096" text-anchor="middle" font-style="italic">governance standards</text>
+
+  <!-- ═══════════════════════════════════════════════════
+       GOVERNANCE CALLOUT STRIP (bottom)
+       ═══════════════════════════════════════════════════ -->
+  <rect x="15" y="278" width="830" height="58" rx="4" fill="#DFF3F8" stroke="#80DBEB" stroke-width="1.5"/>
+  <text x="430" y="298" font-size="10" font-weight="700" fill="#1B242B" text-anchor="middle">Governance Propagation</text>
+  <text x="430" y="314" font-size="9" fill="#4A5568" text-anchor="middle">When 3Pillar updates review standards, security rules, or AI configurations in the template,</text>
+  <text x="430" y="328" font-size="9" fill="#4A5568" text-anchor="middle">every downstream client engagement inherits them automatically at the next must-sync — no manual distribution required.</text>
+
+</svg>

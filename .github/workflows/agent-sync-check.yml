@@ -1,0 +1,39 @@
+# AIRE Build - Agent Sync Check
+# Verifies that .ai/agents/ source files are in sync with IDE-specific copies.
+# Fails if any synced copy diverges from its source in .ai/agents/.
+
+name: Agent Sync Check
+
+on:
+  push:
+    branches: ["*"]
+    paths:
+      - ".ai/agents/**"
+      - ".agents/**"
+      - ".claude/agents/**"
+      - ".claude/skills/**"
+      - ".cursor/agents/**"
+      - ".github/agents/**"
+      - ".windsurf/agents/**"
+  pull_request:
+    branches: [main]
+    paths:
+      - ".ai/agents/**"
+      - ".agents/**"
+      - ".claude/agents/**"
+      - ".claude/skills/**"
+      - ".cursor/agents/**"
+      - ".github/agents/**"
+      - ".windsurf/agents/**"
+  workflow_dispatch:
+
+jobs:
+  sync-check:
+    name: Verify agent sync
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check agent sync
+        run: node scripts/check-agent-sync.js

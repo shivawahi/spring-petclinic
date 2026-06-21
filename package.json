@@ -1,0 +1,30 @@
+{
+  "name": "aire-build",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "description": "AIRE Build Methodology — documentation linting, formatting, and CLI tooling",
+  "bin": {
+    "aire": "./bin/aire.js"
+  },
+  "scripts": {
+    "lint": "markdownlint-cli2 \"**/*.md\" \"#node_modules\"",
+    "lint:fix": "markdownlint-cli2 --fix \"**/*.md\" \"#node_modules\"",
+    "format": "prettier --check \"**/*.md\" \"**/*.js\" \"**/*.mjs\"",
+    "format:fix": "prettier --write \"**/*.md\" \"**/*.js\" \"**/*.mjs\"",
+    "test": "node --test 'test/**/*.test.js'",
+    "check": "npm run lint && npm run format",
+    "fix": "npm run lint:fix; npm run format:fix"
+  },
+  "dependencies": {
+    "mammoth": "^1.8.0",
+    "pdf-parse": "^2.4.5"
+  },
+  "devDependencies": {
+    "markdownlint-cli2": "^0.20.0",
+    "prettier": "^3.4.0"
+  },
+  "volta": {
+    "node": "24.15.0"
+  }
+}

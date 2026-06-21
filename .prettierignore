@@ -1,0 +1,21 @@
+# Build artifacts
+node_modules/
+
+# Lock files
+package-lock.json
+yarn.lock
+
+# Third-party notices (preserve exact license text)
+NOTICES.md
+
+# AI tool config files (non-standard markdown format)
+.cursor/
+
+# Personal working files (gitignored)
+.personal/
+
+# Exported documents (gitignored)
+exports/
+
+# Git directory
+.git/

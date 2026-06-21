@@ -1,0 +1,203 @@
+# AI Assistant Rules for AIRE Build Repository
+
+This file provides context and rules for AI coding assistants working in this repository.
+
+## Repository Purpose
+
+This is the AIRE Build Methodology repository - a comprehensive framework for AI-Assisted software development. It serves both as documentation for the methodology and as a template for teams using AIRE Build.
+
+## Repository Scope
+
+<!-- TEMPLATE: Replace placeholders with your project details during onboarding. -->
+
+- **Repository:** {{REPO_NAME}}
+- **Client:** {{CLIENT_NAME}}
+- **Project:** {{PROJECT_DESCRIPTION}}
+
+All work is scoped exclusively to the above client. See `.ai/rules/repo-identity.md` for enforcement rules.
+
+## Security Rules (ALWAYS APPLY)
+
+**CRITICAL**: All code generation and review must follow security rules based on CoSAI Project CodeGuard, OWASP, and OpenSSF standards.
+
+Detailed security rules are in `security/rules/`:
+- Input Validation: `security/rules/input-validation.md` (SQL injection, XSS, command injection, SSRF)
+- Authentication: `security/rules/authentication.md` (password handling, sessions, OAuth/OIDC)
+- Authorization: `security/rules/authorization.md` (access control, IDOR prevention)
+- Cryptography: `security/rules/cryptography.md` (encryption, hashing, key management)
+- Data Protection: `security/rules/data-protection.md` (PII, logging, error handling)
+- Supply Chain: `security/rules/supply-chain.md` (dependencies, containers)
+- Cloud Security: `security/rules/cloud.md` (IAM, infrastructure as code)
+- Platform/API: `security/rules/platform-api.md` (CORS, CSRF, file uploads)
+
+Quick reference: `security/README.md`
+
+## Key Documentation Files
+
+### Methodology
+- Main methodology overview: `methodology/README.md`
+- AIRE Build details: `methodology/AIRE-Build.md`
+- Review culture: `methodology/review-culture.md`
+- Repository structure: `methodology/repo-structure.md`
+
+### Contributing
+- Contribution guidelines: `CONTRIBUTING.md`
+- Agent/AI usage guidelines: `AGENTS.md`
+
+### AI Rules (Progressive Disclosure)
+
+- Repo identity: `.ai/rules/repo-identity.md`
+- Contributor guide: `.ai/rules/contributor-guide.md`
+- Markdown formatting: `.ai/rules/markdown-formatting.md`
+- Git workflow: `.ai/rules/git-workflow.md`
+- Quality standards: `.ai/rules/quality-standards.md`
+- Change review: `.ai/rules/change-review.md`
+- AI best practices: `.ai/rules/ai-best-practices.md`
+
+### Project Context
+- Project README: `context-project/README.md`
+- Project roles: `context-project/roles.TEMPLATE.md`
+
+## Terminology Standards
+
+**Client vs Customer**: Use "Client" in template files and documentation to align with legal terms (MSA). 3Pillar's "Customer Centric" value means clients are our customers - both terms are valid but prefer "Client" for consistency.
+
+## Code Quality Standards
+
+### Markdown
+- Follow markdownlint rules in `.markdownlint-cli2.jsonc`
+- Use Prettier for formatting (config in `.prettierrc.json`)
+- All markdown files must include copyright/license frontmatter
+
+### Editor Configuration
+- Follow `.editorconfig` for consistent formatting
+- Use Node.js version specified in `.nvmrc`
+
+### Git Practices
+- Secret scanning enabled via gitleaks (`.gitleaks.toml`)
+- Pre-commit hooks in `.githooks/` (must be enabled: `git config core.hooksPath .githooks`)
+- See `docs/secret-scanning.md` for details
+
+## Legal Requirements
+
+All files in this repository are proprietary to 3Pillar Global:
+- Copyright: © 2026 3Pillar Global, Inc.
+- License: Proprietary - 3Pillar Background IP
+- All files must include frontmatter with copyright and legal notice
+- See `LICENSE.md` and `NOTICES.md` for details
+
+## AI Assistant File Ecosystem
+
+This repository maintains multiple AI assistant configuration files to support different tools. Understanding their purpose helps contributors maintain them effectively.
+
+### File Overview and Purpose
+
+**`.rules` (this file)** - Universal/cross-tool configuration
+
+- **Purpose**: Provides context for AI assistants that don't have tool-specific configs (like Zed, Aider, etc.)
+- **Audience**: Generic AI coding assistants
+- **Content**: References and pointers to source-of-truth files, high-level guidance
+- **When to update**: When adding new top-level documentation or changing repository structure
+- **Format**: Simple markdown for universal compatibility
+
+**`AGENTS.md`** - Claude Code navigation hub
+
+- **Purpose**: Navigation hub pointing AI agents to relevant rule files
+- **Audience**: Claude Code AI agent
+- **Content**: Repository overview, key principles, navigation table to `.ai/rules/`, security rules summary
+- **When to update**: Changes to repository structure or when adding new rule files
+- **Format**: Markdown with frontmatter
+
+**`.ai/rules/`** - Extracted AI assistant rules (progressive disclosure)
+
+- **Purpose**: Domain-specific rules that agents load on demand based on task relevance
+- **Audience**: AI coding assistants (primarily Claude Code, but tool-agnostic)
+- **Content**: contributor-guide, markdown-formatting, git-workflow, quality-standards, ai-best-practices
+- **When to update**: Changes to development workflows, quality standards, or contribution guidelines
+- **Format**: Simple markdown (no frontmatter)
+
+**Tool-Specific Directories** - Optimized formats for specific tools
+
+1. **`.cursor/rules/security.mdc`** (Cursor AI)
+
+   - Purpose: Security rules in Cursor's MDC format with frontmatter metadata
+   - Auto-loaded by Cursor when working in this repository
+   - Update when security rules change
+
+2. **`.windsurf/rules/security.md`** (Windsurf/Codeium)
+
+   - Purpose: Security rules in Windsurf's format with frontmatter triggers
+   - Auto-loaded by Windsurf when working in this repository
+   - Update when security rules change
+
+3. **`.github/copilot-instructions.md`** (GitHub Copilot)
+
+   - Purpose: Security rules and guidelines for GitHub Copilot
+   - Auto-loaded by GitHub Copilot when working in this repository
+   - Update when security rules change
+
+4. **`.claude/`** directory (Claude Code configuration)
+
+   - Purpose: Claude Code project configuration (shared settings and agents)
+   - Contains: `settings.json` (shared permissions), `agents/` (methodology agents as slash commands)
+   - Also contains: User-specific local settings (gitignored via `settings.local.json`)
+   - Update when adding new shared agent definitions or changing team-wide permissions
+
+### Source of Truth: `security/rules/`
+
+The **canonical source** for security rules is `security/rules/*.md` (8 domain-specific files). Tool-specific files are **derived** from these source files.
+
+**When updating security rules:**
+1. Edit the source files in `security/rules/` first
+2. Propagate changes to all tool-specific files
+3. Verify consistency across all formats
+
+See `security/README.md` for the complete list of security domains and rule files.
+
+### Maintenance Guidelines for Contributors
+
+**Adding general AI context** (methodology, structure, conventions):
+
+- Update `AGENTS.md` with detailed context
+- Update `.rules` with pointers/references if the change affects cross-tool compatibility
+- Tool-specific directories don't need updates unless adding security rules
+
+**Adding or modifying security rules:**
+
+1. **First**: Edit source-of-truth files in `security/rules/`
+2. **Then propagate** to all tool-specific files:
+
+   - `.cursor/rules/security.mdc`
+   - `.windsurf/rules/security.md`
+   - `.github/copilot-instructions.md`
+   - `AGENTS.md` (Security Skills section)
+
+3. **Verify**: Rules are consistent across all formats
+4. See `CONTRIBUTING.md` for detailed instructions
+
+**Which file should AI assistants read?**
+
+- **Your tool-specific file first** (if it exists) - optimized for your tool
+- **Then `AGENTS.md`** for comprehensive repository context
+- **Then `.rules`** as a fallback if tool-specific config doesn't exist
+- **Always**: Follow security rules in `security/rules/` (source of truth)
+
+## Development Workflow
+
+1. Read `CONTRIBUTING.md` before making changes
+2. Ensure gitleaks and git hooks are set up
+3. Follow security rules for all code generation
+4. Use markdown linting and formatting tools
+5. Include proper frontmatter in all new files
+6. Test changes before submitting PRs
+7. Follow PR process in `CONTRIBUTING.md`
+
+## Questions or Issues
+
+- For AIRE Build methodology questions, consult `methodology/` docs
+- For contribution questions, see `CONTRIBUTING.md`
+- For security rule details, see `security/README.md` and `security/rules/`
+
+---
+
+Together We Create Incredible.

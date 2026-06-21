@@ -1,0 +1,24 @@
+# AIRE Build - Legal Header Check
+# Verifies that source files contain legal headers (Background IP or Work Product).
+# Advisory only — does not fail the build. Downstream repos can add --strict for enforcement.
+
+name: Legal Header Check
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  headers-check:
+    name: Check legal headers
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check legal headers
+        run: node scripts/check-headers.js

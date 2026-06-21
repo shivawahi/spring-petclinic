@@ -1,0 +1,31 @@
+# AIRE Build - Agent Registry Integrity Check
+# Verifies that context-project/agents.TEMPLATE.md rows match actual agent files.
+# Fails if orphaned entries or unregistered files are found.
+
+name: Registry Integrity Check
+
+on:
+  push:
+    branches: ["*"]
+    paths:
+      - "context-project/agents.TEMPLATE.md"
+      - ".ai/agents/**"
+      - "AI-Native-SDLC/agents/**"
+  pull_request:
+    branches: [main]
+    paths:
+      - "context-project/agents.TEMPLATE.md"
+      - ".ai/agents/**"
+      - "AI-Native-SDLC/agents/**"
+  workflow_dispatch:
+
+jobs:
+  registry-check:
+    name: Verify registry integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check registry integrity
+        run: node scripts/check-registry-integrity.js

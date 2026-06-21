@@ -1,0 +1,44 @@
+# AIRE Build - Reusable Markdown Linting Workflow
+# This workflow can be called by downstream repos to run aire-build's markdown
+# linting and formatting checks. Downstream repos can call it via:
+#
+#   - uses: 3PillarGlobal/aire-build/.github/workflows/_shared/markdown-lint.yml@main
+
+name: Markdown Lint (Reusable)
+
+on:
+  workflow_call:
+    # Inputs allow calling repos to customize behavior if needed
+    inputs:
+      node-version:
+        description: "Node.js version to use (semver). Examples: '24', '24.15.0'. Avoid 'latest' — it will jump to Node 25. Alpine variants are Docker-only; do not use here."
+        required: false
+        default: "24"
+        type: string
+      markdown-paths:
+        description: "Paths to lint (glob pattern)"
+        required: false
+        default: "**/*.md"
+        type: string
+
+jobs:
+  lint:
+    name: Lint & format check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version }}
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run markdownlint
+        run: npm run lint
+
+      - name: Check prettier formatting
+        run: npm run format

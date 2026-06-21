@@ -1,0 +1,26 @@
+---
+title: Review Culture Tiers
+---
+%%
+  Semantic source for review-culture-tiers.svg.
+  Captures the three review tiers and how rigor escalates from
+  Discovery through Build Cycles to Deployment.
+%%
+
+graph LR
+  subgraph T1["Tier 1 — Discovery / Innovation"]
+    T1L["Lightweight\n---\nBranch protection optional\nMethodology alignment focus\nClarity and direction check\nReview prefixes encouraged"]
+  end
+
+  subgraph T2["Tier 2 — Build Cycles"]
+    T2L["Standard\n---\nAll Tier 1, plus:\nBranch protection enforced\nRequired reviewer approvals\nCI checks must pass\nAgentic pre-review (self)\nnit: question: issue: praise:"]
+  end
+
+  subgraph T3["Tier 3 — Deployment"]
+    T3L["Strict\n---\nAll Tier 2, plus:\nSecurity review required\nCODEOWNERS approval\nChange-size discipline ≤400 LOC\nAgentic review posted to PR\nSuggested for human review section"]
+  end
+
+  T1 -->|"adds branch protection\nand required CI"| T2
+  T2 -->|"adds security review\nand CODEOWNERS"| T3
+
+  Note["Downstream repos configure branch protection\nto match their tier. The methodology provides\nthe framework; the repo enforces it."]

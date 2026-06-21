@@ -1,0 +1,113 @@
+<svg viewBox="0 0 860 295" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif" role="img" aria-label="AIRE Build Estimation: feature sizing scale XS through XL in Workshop Days, cycle capacity of 3 planned plus 1 buffer, and project-level estimation formula">
+
+  <!-- White background — ensures readability in both light and dark mode -->
+  <rect width="860" height="295" fill="#FFFFFF"/>
+  <!-- TITLE -->
+  <text x="430" y="20" font-size="14" font-weight="700" fill="#1B242B" text-anchor="middle">AIRE Build Estimation</text>
+
+  <!-- ═══════════════════════════════════════════════════
+       SECTION 1 — Feature Sizing Scale
+       ═══════════════════════════════════════════════════ -->
+  <text x="430" y="38" font-size="10" font-weight="700" fill="#4A5568" text-anchor="middle">FEATURE SIZING SCALE</text>
+
+  <!-- XS (x=15, w=140, y=44, h=86) — lightest -->
+  <rect x="15" y="44" width="140" height="86" rx="4" fill="#EAF7F3" stroke="#80DBEB" stroke-width="1.5"/>
+  <text x="85" y="67" font-size="18" font-weight="700" fill="#1B242B" text-anchor="middle">XS</text>
+  <text x="85" y="87" font-size="13" font-weight="700" fill="#1B242B" text-anchor="middle">0.5 WD</text>
+  <text x="85" y="103" font-size="8.5" fill="#4A5568" text-anchor="middle">half a workshop day</text>
+  <text x="85" y="118" font-size="8.5" fill="#4A5568" text-anchor="middle">simple component or tweak</text>
+
+  <!-- S (x=163, w=143) -->
+  <rect x="163" y="44" width="143" height="86" rx="4" fill="#DFF3F8" stroke="#80DBEB" stroke-width="1.5"/>
+  <text x="234" y="67" font-size="18" font-weight="700" fill="#1B242B" text-anchor="middle">S</text>
+  <text x="234" y="87" font-size="13" font-weight="700" fill="#1B242B" text-anchor="middle">1 WD</text>
+  <text x="234" y="103" font-size="8.5" fill="#4A5568" text-anchor="middle">one full workshop day</text>
+  <text x="234" y="118" font-size="8.5" fill="#4A5568" text-anchor="middle">simple form or list view</text>
+
+  <!-- M (x=314, w=155) -->
+  <rect x="314" y="44" width="155" height="86" rx="4" fill="#C5E8E1" stroke="#6CC4B0" stroke-width="1.5"/>
+  <text x="391" y="67" font-size="18" font-weight="700" fill="#1B242B" text-anchor="middle">M</text>
+  <text x="391" y="87" font-size="13" font-weight="700" fill="#1B242B" text-anchor="middle">2 WD</text>
+  <text x="391" y="103" font-size="8.5" fill="#1B242B" text-anchor="middle">two workshop days</text>
+  <text x="391" y="118" font-size="8.5" fill="#1B242B" text-anchor="middle">business logic or API integration</text>
+
+  <!-- L (x=477, w=173) — darker teal, white text -->
+  <rect x="477" y="44" width="173" height="86" rx="4" fill="#6CC4B0" stroke="#4A9E90" stroke-width="1.5"/>
+  <text x="563" y="67" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">L</text>
+  <text x="563" y="87" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3–4 WD</text>
+  <text x="563" y="103" font-size="8.5" fill="#FFFFFF" text-anchor="middle">three to four workshop days</text>
+  <text x="563" y="118" font-size="8.5" fill="#FFFFFF" text-anchor="middle">complex workflow or integration</text>
+
+  <!-- XL (x=658, w=187) — warning, must decompose -->
+  <rect x="658" y="44" width="187" height="86" rx="4" fill="#FDE8E4" stroke="#E05252" stroke-width="1.5"/>
+  <text x="751" y="67" font-size="18" font-weight="700" fill="#C53030" text-anchor="middle">XL</text>
+  <text x="751" y="87" font-size="11" font-weight="700" fill="#C53030" text-anchor="middle">must decompose</text>
+  <text x="751" y="103" font-size="8.5" fill="#742A2A" text-anchor="middle">cannot fit in one cycle —</text>
+  <text x="751" y="118" font-size="8.5" fill="#742A2A" text-anchor="middle">break into M or L first</text>
+
+  <!-- AI adjustment note -->
+  <text x="430" y="143" font-size="8.5" fill="#718096" text-anchor="middle" font-style="italic">↕ AI adjustment: standard UI components and established CRUD patterns may size down one step (e.g. M → S)</text>
+
+  <!-- ═══════════════════════════════════════════════════
+       SECTION 2 — Cycle Capacity
+       ═══════════════════════════════════════════════════ -->
+
+  <!-- Section label -->
+  <text x="262" y="162" font-size="10" font-weight="700" fill="#4A5568" text-anchor="middle">CYCLE CAPACITY</text>
+  <text x="682" y="162" font-size="10" font-weight="700" fill="#4A5568" text-anchor="middle">PROJECT-LEVEL ESTIMATE</text>
+
+  <!-- WD boxes (y=168, h=68) -->
+  <!-- WD1 (planned) -->
+  <rect x="15" y="168" width="112" height="68" rx="4" fill="#C5E8E1" stroke="#6CC4B0" stroke-width="1.5"/>
+  <text x="71" y="190" font-size="11" font-weight="700" fill="#1B242B" text-anchor="middle">WD 1</text>
+  <line x1="25" y1="196" x2="117" y2="196" stroke="#6CC4B0" stroke-width="1"/>
+  <text x="71" y="210" font-size="8.5" fill="#4A5568" text-anchor="middle">planned</text>
+  <text x="71" y="223" font-size="8.5" fill="#4A5568" text-anchor="middle">feature work</text>
+
+  <!-- WD2 -->
+  <rect x="133" y="168" width="112" height="68" rx="4" fill="#C5E8E1" stroke="#6CC4B0" stroke-width="1.5"/>
+  <text x="189" y="190" font-size="11" font-weight="700" fill="#1B242B" text-anchor="middle">WD 2</text>
+  <line x1="143" y1="196" x2="235" y2="196" stroke="#6CC4B0" stroke-width="1"/>
+  <text x="189" y="210" font-size="8.5" fill="#4A5568" text-anchor="middle">planned</text>
+  <text x="189" y="223" font-size="8.5" fill="#4A5568" text-anchor="middle">feature work</text>
+
+  <!-- WD3 -->
+  <rect x="251" y="168" width="112" height="68" rx="4" fill="#C5E8E1" stroke="#6CC4B0" stroke-width="1.5"/>
+  <text x="307" y="190" font-size="11" font-weight="700" fill="#1B242B" text-anchor="middle">WD 3</text>
+  <line x1="261" y1="196" x2="353" y2="196" stroke="#6CC4B0" stroke-width="1"/>
+  <text x="307" y="210" font-size="8.5" fill="#4A5568" text-anchor="middle">planned</text>
+  <text x="307" y="223" font-size="8.5" fill="#4A5568" text-anchor="middle">feature work</text>
+
+  <!-- Divider between planned and buffer -->
+  <line x1="371" y1="162" x2="371" y2="244" stroke="#CBD5E0" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- WD4 (buffer) -->
+  <rect x="379" y="168" width="112" height="68" rx="4" fill="#FCFCD3" stroke="#D4D03A" stroke-width="1.5"/>
+  <text x="435" y="190" font-size="11" font-weight="700" fill="#1B242B" text-anchor="middle">WD 4</text>
+  <line x1="389" y1="196" x2="481" y2="196" stroke="#D4D03A" stroke-width="1"/>
+  <text x="435" y="210" font-size="8.5" fill="#4A5568" text-anchor="middle">buffer</text>
+  <text x="435" y="223" font-size="8.5" fill="#4A5568" text-anchor="middle">open items</text>
+
+  <!-- Labels below WD boxes -->
+  <text x="189" y="248" font-size="9" font-weight="700" fill="#1B242B" text-anchor="middle">3 WD · planned feature delivery</text>
+  <text x="435" y="248" font-size="9" font-weight="700" fill="#1B242B" text-anchor="middle">1 WD · buffer</text>
+  <text x="189" y="261" font-size="8.5" fill="#718096" text-anchor="middle">committed delivery capacity per cycle</text>
+  <text x="435" y="261" font-size="8.5" fill="#718096" text-anchor="middle">absorbs scope adjustments</text>
+
+  <!-- ═══════════════════════════════════════════════════
+       PROJECT-LEVEL ESTIMATION FORMULA
+       ═══════════════════════════════════════════════════ -->
+  <rect x="510" y="168" width="335" height="118" rx="4" fill="#F7FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Formula -->
+  <text x="677" y="191" font-size="10" font-weight="700" fill="#1B242B" text-anchor="middle">( Σ feature WD ÷ 3 ) × 1.25</text>
+  <text x="677" y="207" font-size="9" fill="#4A5568" text-anchor="middle">= estimated cycle count</text>
+  <line x1="525" y1="217" x2="830" y2="217" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Example -->
+  <text x="525" y="232" font-size="8.5" fill="#718096">Example:</text>
+  <text x="525" y="246" font-size="8.5" fill="#4A5568">24 WD across all Discovery features</text>
+  <text x="525" y="259" font-size="8.5" fill="#4A5568">÷ 3 = 8 minimum cycles</text>
+  <text x="525" y="272" font-size="8.5" font-weight="700" fill="#1B242B">× 1.25 contingency ≈ 10 cycles</text>
+
+</svg>

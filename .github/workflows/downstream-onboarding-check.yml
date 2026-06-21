@@ -1,0 +1,38 @@
+# AIRE Build - Downstream Onboarding Validator
+# Validates placeholder completion, repo identity, SCM config, context files,
+# and principal agent customization in downstream repositories.
+# Automatically skips in the template repository.
+
+name: Downstream Onboarding Check
+
+on:
+  push:
+    branches: ["*"]
+    paths:
+      - "CLAUDE.md"
+      - "AGENTS.md"
+      - ".rules"
+      - ".ai/rules/repo-identity.md"
+      - "context-project/**"
+      - "context-house/**"
+  pull_request:
+    branches: [main]
+    paths:
+      - "CLAUDE.md"
+      - "AGENTS.md"
+      - ".rules"
+      - ".ai/rules/repo-identity.md"
+      - "context-project/**"
+      - "context-house/**"
+  workflow_dispatch:
+
+jobs:
+  onboarding-check:
+    name: Validate downstream onboarding
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check downstream onboarding
+        run: node scripts/check-downstream-onboarding.js

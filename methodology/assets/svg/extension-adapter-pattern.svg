@@ -1,0 +1,92 @@
+<svg viewBox="0 0 750 385" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif" role="img" aria-label="Extension Adapter Pattern: the AIRE Compatibility Contract (5 requirements) is expressed through framework-native adapters — BMAD uses config.yaml and customize.yaml, nWave uses des-config.json and hooks.json, SpecKit uses constitutional principles and extension hooks — so the contract is the invariant and the adapter is the variable">
+
+  <!-- White background — ensures readability in both light and dark mode -->
+  <rect width="750" height="385" fill="#FFFFFF"/>
+
+  <!-- TITLE -->
+  <text x="375" y="20" font-size="14" font-weight="700" fill="#1B242B" text-anchor="middle">Extension Adapter Pattern</text>
+
+  <!-- ═══════════════════════════════════════════════════
+       CONTRACT BOX (top center)
+       ═══════════════════════════════════════════════════ -->
+  <rect x="160" y="32" width="430" height="58" rx="5" fill="#1B242B"/>
+  <text x="375" y="56" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">AIRE Compatibility Contract</text>
+  <text x="375" y="74" font-size="9" fill="#A0AEC0" text-anchor="middle">5 requirements — this document</text>
+
+  <!-- ═══════════════════════════════════════════════════
+       CONNECTOR: contract → fork
+       ═══════════════════════════════════════════════════ -->
+  <!-- Vertical line down from contract box -->
+  <line x1="375" y1="90" x2="375" y2="118" stroke="#4A5568" stroke-width="2"/>
+  <!-- Label -->
+  <text x="375" y="136" font-size="10" font-weight="600" fill="#4A5568" text-anchor="middle" font-style="italic">expressed through</text>
+  <!-- Vertical line below label -->
+  <line x1="375" y1="142" x2="375" y2="160" stroke="#4A5568" stroke-width="2"/>
+
+  <!-- Fork: horizontal bar -->
+  <line x1="125" y1="160" x2="625" y2="160" stroke="#4A5568" stroke-width="2"/>
+  <!-- Left branch down -->
+  <line x1="125" y1="160" x2="125" y2="182" stroke="#4A5568" stroke-width="2"/>
+  <polygon points="119,178 125,190 131,178" fill="#4A5568"/>
+  <!-- Center branch down -->
+  <line x1="375" y1="160" x2="375" y2="182" stroke="#4A5568" stroke-width="2"/>
+  <polygon points="369,178 375,190 381,178" fill="#4A5568"/>
+  <!-- Right branch down -->
+  <line x1="625" y1="160" x2="625" y2="182" stroke="#4A5568" stroke-width="2"/>
+  <polygon points="619,178 625,190 631,178" fill="#4A5568"/>
+
+  <!-- ═══════════════════════════════════════════════════
+       BMAD ADAPTER BOX (bottom left)
+       ═══════════════════════════════════════════════════ -->
+  <rect x="25" y="192" width="200" height="140" rx="4" fill="#EAF7F3" stroke="#6CC4B0" stroke-width="1.5"/>
+  <!-- Header strip -->
+  <rect x="25" y="192" width="200" height="30" rx="4" fill="#C5E8E1" stroke="#6CC4B0" stroke-width="1.5"/>
+  <text x="125" y="212" font-size="11" font-weight="700" fill="#1B242B" text-anchor="middle">BMAD Adapter</text>
+  <!-- Mechanism list -->
+  <text x="43" y="242" font-size="10" fill="#1B242B">config.yaml</text>
+  <text x="43" y="258" font-size="10" fill="#1B242B">.customize.yaml</text>
+  <text x="43" y="274" font-size="10" fill="#1B242B">Workflow gates</text>
+  <!-- Divider -->
+  <line x1="37" y1="284" x2="213" y2="284" stroke="#6CC4B0" stroke-width="1" stroke-dasharray="4,3"/>
+  <!-- Enforcement note -->
+  <text x="125" y="306" font-size="9" fill="#718096" text-anchor="middle" font-style="italic">Framework's own enforcement</text>
+
+  <!-- ═══════════════════════════════════════════════════
+       NWAVE ADAPTER BOX (bottom center)
+       ═══════════════════════════════════════════════════ -->
+  <rect x="275" y="192" width="200" height="140" rx="4" fill="#EAF7F3" stroke="#6CC4B0" stroke-width="1.5"/>
+  <!-- Header strip -->
+  <rect x="275" y="192" width="200" height="30" rx="4" fill="#C5E8E1" stroke="#6CC4B0" stroke-width="1.5"/>
+  <text x="375" y="212" font-size="11" font-weight="700" fill="#1B242B" text-anchor="middle">nWave Adapter</text>
+  <!-- Mechanism list -->
+  <text x="293" y="242" font-size="10" fill="#1B242B">des-config.json</text>
+  <text x="293" y="258" font-size="10" fill="#1B242B">hooks.json</text>
+  <text x="293" y="274" font-size="10" fill="#1B242B">Plugin registry</text>
+  <!-- Divider -->
+  <line x1="287" y1="284" x2="463" y2="284" stroke="#6CC4B0" stroke-width="1" stroke-dasharray="4,3"/>
+  <!-- Enforcement note -->
+  <text x="375" y="306" font-size="9" fill="#718096" text-anchor="middle" font-style="italic">Framework's own enforcement</text>
+
+  <!-- ═══════════════════════════════════════════════════
+       SPECKIT ADAPTER BOX (bottom right)
+       ═══════════════════════════════════════════════════ -->
+  <rect x="525" y="192" width="200" height="140" rx="4" fill="#EAF7F3" stroke="#6CC4B0" stroke-width="1.5"/>
+  <!-- Header strip -->
+  <rect x="525" y="192" width="200" height="30" rx="4" fill="#C5E8E1" stroke="#6CC4B0" stroke-width="1.5"/>
+  <text x="625" y="212" font-size="11" font-weight="700" fill="#1B242B" text-anchor="middle">SpecKit Adapter</text>
+  <!-- Mechanism list -->
+  <text x="543" y="242" font-size="10" fill="#1B242B">Constitution principles</text>
+  <text x="543" y="258" font-size="10" fill="#1B242B">Extension hooks</text>
+  <text x="543" y="274" font-size="10" fill="#1B242B">Preset templates</text>
+  <!-- Divider -->
+  <line x1="537" y1="284" x2="713" y2="284" stroke="#6CC4B0" stroke-width="1" stroke-dasharray="4,3"/>
+  <!-- Enforcement note -->
+  <text x="625" y="306" font-size="9" fill="#718096" text-anchor="middle" font-style="italic">Framework's own enforcement</text>
+
+  <!-- ═══════════════════════════════════════════════════
+       CALLOUT STRIP (bottom)
+       ═══════════════════════════════════════════════════ -->
+  <rect x="25" y="345" width="700" height="32" rx="4" fill="#DFF3F8" stroke="#80DBEB" stroke-width="1.5"/>
+  <text x="375" y="366" font-size="9.5" font-weight="600" fill="#1B242B" text-anchor="middle">The contract is the invariant. The adapter is the variable.</text>
+
+</svg>

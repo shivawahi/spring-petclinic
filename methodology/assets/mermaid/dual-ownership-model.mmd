@@ -1,0 +1,54 @@
+%%{
+  init: {
+    "theme": "base",
+    "themeVariables": {
+      "primaryColor": "#DFF3F8",
+      "primaryTextColor": "#1B242B",
+      "primaryBorderColor": "#80DBEB",
+      "secondaryColor": "#EAF7F3",
+      "secondaryBorderColor": "#6CC4B0",
+      "tertiaryColor": "#FCFCD3",
+      "tertiaryBorderColor": "#D4D03A",
+      "lineColor": "#4A5568",
+      "textColor": "#1B242B",
+      "fontFamily": "Helvetica Neue, Arial, sans-serif",
+      "fontSize": "14px"
+    }
+  }
+}%%
+%% Dual Ownership Model — semantic source for hand-crafted SVG
+%% Canonical SVG: methodology/assets/svg/dual-ownership-model.svg
+%% Intent doc:    methodology/assets/svg/dual-ownership-model.intent.md
+
+graph LR
+    subgraph bg["3Pillar Background IP"]
+        direction TB
+        bg_own["Owned by 3Pillar Global\n<i>Always retained</i>"]
+        bg_1["AIRE methodology docs"]
+        bg_2["Framework & workflow logic"]
+        bg_3["Templates & configs"]
+        bg_4["Agent definitions"]
+        bg_5["Build cycle processes"]
+        bg_6["Discovery templates"]
+    end
+
+    subgraph wp["Client Work Product"]
+        direction TB
+        wp_own["Owned by Client\n<i>Upon full payment</i>"]
+        wp_1["Custom business logic"]
+        wp_2["Client UI components"]
+        wp_3["Integration code"]
+        wp_4["Client documentation"]
+        wp_5["Test suites"]
+        wp_6["Deployment scripts"]
+    end
+
+    bg -->|"Non-exclusive License\nIntegrated use only"| wp
+
+    %% The terms subgraph is intentionally disconnected — the .mmd captures
+    %% semantic content only; exact layout is delegated to the hand-crafted SVG.
+    subgraph terms["Client License to Background IP — per MSA"]
+        t1["Non-exclusive\n<i>Perpetual, royalty-free</i>"]
+        t2["Integrated Use Only\n<i>Solely as part of Work Product</i>"]
+        t3["No Extraction\n<i>Cannot decouple or redistribute</i>"]
+    end

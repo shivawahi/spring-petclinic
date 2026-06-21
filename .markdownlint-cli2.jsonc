@@ -1,0 +1,81 @@
+// markdownlint-cli2 configuration for AIRE Build
+// Rule reference: https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md
+{
+  "config": {
+    // --- Rules to DISABLE ---
+
+    // MD013: line-length — Disable entirely.
+    // Many long prose lines exist (120+ chars). No auto-fix available.
+    // Prettier with proseWrap "preserve" respects existing wrapping.
+    "MD013": false,
+
+    // MD025: single-heading/single-h1 — Disable.
+    // methodology/AIRE-Build.md and methodology/the-principal-team.md use
+    // multiple H1 headings as an established content pattern.
+    "MD025": false,
+
+    // MD033: no-inline-html — Disable.
+    // .github/PULL_REQUEST_TEMPLATE.md uses HTML comments (<!-- -->),
+    // which is a standard GitHub PR template pattern.
+    "MD033": false,
+
+    // MD036: no-emphasis-as-heading — Disable.
+    // Legal documents and templates use bold emphasis for visual
+    // section markers that are not true headings.
+    "MD036": false,
+
+    // MD040: fenced-code-language — Disable.
+    // Many code blocks intentionally omit a language (commit message
+    // examples, legal text templates, generic placeholders).
+    "MD040": false,
+
+    // MD041: first-line-heading — Disable.
+    // 24 of ~42 files begin with YAML frontmatter (---), not a heading.
+    "MD041": false,
+
+    // MD060: table-column-style — Disable.
+    // Prettier handles table formatting. This rule conflicts with
+    // prettier's table output and produces false positives.
+    "MD060": false,
+
+    // --- Rules to CUSTOMIZE ---
+
+    // MD003: heading-style — Enforce ATX style (# Heading).
+    "MD003": { "style": "atx" },
+
+    // MD004: ul-style — Enforce dashes for unordered lists.
+    // Dashes are the 10:1 dominant convention in this repo.
+    "MD004": { "style": "dash" },
+
+    // MD007: ul-indent — 2-space indent for nested lists.
+    "MD007": { "indent": 2 },
+
+    // MD024: no-duplicate-heading — Allow sibling duplicates.
+    // Files like security rules may have repeated headings under
+    // different parent sections.
+    "MD024": { "siblings_only": true },
+
+    // MD029: ol-prefix — Allow both "1. 2. 3." and "1. 1. 1." styles.
+    "MD029": { "style": "one_or_ordered" },
+
+    // MD035: hr-style — Enforce consistent horizontal rules.
+    "MD035": { "style": "---" },
+
+    // MD046: code-block-style — Enforce fenced code blocks.
+    "MD046": { "style": "fenced" },
+
+    // MD048: code-fence-style — Enforce backtick fences (not tildes).
+    "MD048": { "style": "backtick" },
+
+    // MD049: emphasis-style — Enforce underscores for emphasis (italic).
+    // Prettier normalizes *italic* to _italic_ to disambiguate from
+    // list markers, so markdownlint must match prettier's output.
+    "MD049": { "style": "underscore" },
+
+    // MD050: strong-style — Enforce asterisks for strong (bold).
+    // Prettier keeps **bold** as-is.
+    "MD050": { "style": "asterisk" },
+  },
+
+  "ignores": ["node_modules/**", ".personal/**", "exports/**", "NOTICES.md"],
+}

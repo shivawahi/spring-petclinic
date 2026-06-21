@@ -1,0 +1,211 @@
+#!/usr/bin/env bash
+################################################################################
+# AIRE Build - Pre-commit hook
+#
+# Checks:
+#   1. Secret scanning via gitleaks
+#   2. Markdown linting & formatting via markdownlint-cli2 + prettier
+#      JS/MJS formatting via prettier
+#   3. Agent sync check via check-agent-sync.js
+#   4. Agent registry integrity via check-registry-integrity.js
+#
+# Setup (one-time per clone):
+#   git config core.hooksPath .githooks
+#
+# Install gitleaks:
+#   macOS:   brew install gitleaks
+#   Linux:   snap install gitleaks  OR  apt install gitleaks
+#   Windows: scoop install gitleaks  OR  choco install gitleaks
+#   Any OS:  Download from https://github.com/gitleaks/gitleaks/releases
+#
+# Install markdown tooling:
+#   npm install     (from repository root)
+#
+# See docs/secret-scanning.md for details.
+#
+# ──────────────────────────────────────────────
+# Pre-review agent (more comprehensive checks)
+# ──────────────────────────────────────────────
+# This hook runs automated checks on staged files. For a more thorough
+# pre-flight check before opening a PR — including process safety checks,
+# link verification, terminology consistency, and frontmatter validation —
+# invoke the pre-review agent:
+#
+#   "Run pre-review checks on my staged changes"
+#   "Check my changes before I open a PR"
+#
+# The agent is defined in .ai/agents/pre-review.md and available in
+# Claude Code (.claude/agents/) and Cursor (.cursor/agents/).
+################################################################################
+
+# Track overall exit code
+overall_exit=0
+
+# ──────────────────────────────────────────────
+# 1. Secret scanning (gitleaks)
+# ──────────────────────────────────────────────
+
+if ! command -v gitleaks &> /dev/null; then
+    echo ""
+    echo "WARNING: gitleaks is not installed — skipping secret scan."
+    echo ""
+    echo "  Install it to enable pre-commit secret scanning:"
+    echo "    macOS:   brew install gitleaks"
+    echo "    Linux:   snap install gitleaks"
+    echo "    Windows: scoop install gitleaks"
+    echo "    Any OS:  https://github.com/gitleaks/gitleaks/releases"
+    echo ""
+    echo "  See docs/secret-scanning.md for details."
+    echo ""
+else
+    gitleaks git --pre-commit --config .gitleaks.toml --staged
+    gitleaks_exit=$?
+
+    if [ $gitleaks_exit -ne 0 ]; then
+        echo ""
+        echo "SECRET DETECTED — commit blocked by gitleaks."
+        echo ""
+        echo "  1. Remove the secret from the file(s) listed above"
+        echo "  2. If this is a false positive, add an allowlist entry to .gitleaks.toml"
+        echo "  3. See docs/secret-scanning.md for details"
+        echo ""
+        overall_exit=1
+    fi
+fi
+
+# ──────────────────────────────────────────────
+# 2. Markdown linting & formatting
+# ──────────────────────────────────────────────
+
+# Check if npx is available (Node.js installed)
+if ! command -v npx &> /dev/null; then
+    echo ""
+    echo "WARNING: npx is not available — skipping markdown lint/format."
+    echo ""
+    echo "  Install Node.js and run 'npm install' to enable markdown checks."
+    echo "  See CONTRIBUTING.md for setup instructions."
+    echo ""
+else
+    # Check if node_modules exist (dependencies installed)
+    if [ ! -d "node_modules" ]; then
+        echo ""
+        echo "WARNING: node_modules not found — skipping markdown lint/format."
+        echo ""
+        echo "  Run 'npm install' from the repository root to install dependencies."
+        echo ""
+    else
+        # Get staged markdown files (Added, Copied, Modified only)
+        STAGED_MD=$(git diff --cached --name-only --diff-filter=ACM | grep '\.md$')
+
+        if [ -n "$STAGED_MD" ]; then
+            echo "Checking staged markdown files..."
+
+            # Auto-fix staged markdown files
+            echo "$STAGED_MD" | xargs npx markdownlint-cli2 --fix 2>/dev/null
+            echo "$STAGED_MD" | xargs npx prettier --write 2>/dev/null
+
+            # Re-stage the auto-fixed files
+            echo "$STAGED_MD" | xargs git add
+
+            # Run check-only to verify everything passes
+            md_exit=0
+
+            echo "$STAGED_MD" | xargs npx markdownlint-cli2 2>/dev/null
+            if [ $? -ne 0 ]; then
+                md_exit=1
+            fi
+
+            echo "$STAGED_MD" | xargs npx prettier --check 2>/dev/null
+            if [ $? -ne 0 ]; then
+                md_exit=1
+            fi
+
+            if [ $md_exit -ne 0 ]; then
+                echo ""
+                echo "MARKDOWN ISSUES DETECTED — some issues could not be auto-fixed."
+                echo ""
+                echo "  Run 'npm run fix' to attempt auto-fix, then review remaining issues."
+                echo "  Run 'npm run check' to see all violations."
+                echo ""
+                overall_exit=1
+            fi
+        fi
+
+        # Get staged JS/MJS files (Added, Copied, Modified only)
+        # (Intentionally inside the node_modules guard — prettier requires npm install)
+        STAGED_JS=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(js|mjs)$')
+
+        if [ -n "$STAGED_JS" ]; then
+            echo "Checking staged JS files..."
+
+            # Auto-fix staged JS files
+            echo "$STAGED_JS" | xargs npx prettier --write 2>/dev/null
+
+            # Re-stage the auto-fixed files
+            echo "$STAGED_JS" | xargs git add
+
+            # Run check-only to verify
+            echo "$STAGED_JS" | xargs npx prettier --check 2>/dev/null
+            if [ $? -ne 0 ]; then
+                echo ""
+                echo "JS FORMATTING ISSUES DETECTED — could not be auto-fixed."
+                echo ""
+                echo "  Run 'npm run fix' to attempt auto-fix."
+                echo ""
+                overall_exit=1
+            fi
+        fi
+    fi
+fi
+
+# ──────────────────────────────────────────────
+# 3. Agent sync check
+# ──────────────────────────────────────────────
+
+# If any .ai/agents/ files are staged, verify synced copies are up to date
+STAGED_AGENTS=$(git diff --cached --name-only --diff-filter=ACM | grep '^\.ai/agents/' || true)
+
+if [ -n "$STAGED_AGENTS" ]; then
+    if [ -f "scripts/check-agent-sync.js" ]; then
+        echo "Checking agent sync..."
+        if ! node scripts/check-agent-sync.js --staged; then
+            overall_exit=1
+        fi
+    else
+        echo ""
+        echo "WARNING: scripts/check-agent-sync.js not found — skipping agent sync check."
+        echo ""
+    fi
+fi
+
+# ──────────────────────────────────────────────
+# 4. Agent registry integrity check
+# ──────────────────────────────────────────────
+
+# If agents.TEMPLATE.md or any agent/skill file is staged, verify registry integrity
+STAGED_REGISTRY=$(git diff --cached --name-only --diff-filter=ACM | grep -E '^(context-project/agents\.TEMPLATE\.md|\.ai/agents/|AI-Native-SDLC/agents/)' || true)
+
+if [ -n "$STAGED_REGISTRY" ]; then
+    if [ -f "scripts/check-registry-integrity.js" ]; then
+        echo "Checking agent registry integrity..."
+        if ! node scripts/check-registry-integrity.js --staged; then
+            overall_exit=1
+        fi
+    else
+        echo ""
+        echo "WARNING: scripts/check-registry-integrity.js not found — skipping registry integrity check."
+        echo ""
+    fi
+fi
+
+# ──────────────────────────────────────────────
+# 5. Legal header check (advisory)
+# ──────────────────────────────────────────────
+
+if [ -f "scripts/check-headers.js" ]; then
+    echo "Checking legal headers on staged files..."
+    node scripts/check-headers.js --staged
+    # Advisory only — does not set overall_exit
+fi
+
+exit $overall_exit

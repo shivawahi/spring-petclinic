@@ -1,0 +1,38 @@
+---
+title: AIRE Build Estimation
+---
+%%
+  Semantic source for estimation-capacity-model.svg.
+  Captures feature sizing scale, cycle capacity, and project-level estimation formula.
+%%
+
+graph TD
+  subgraph Sizing["Feature Sizing Scale (Workshop Days)"]
+    XS["XS — 0.5 WD\nhalf a workshop day\nsimple component or tweak"]
+    S["S — 1 WD\none full workshop day\nsimple form or list view"]
+    M["M — 2 WD\ntwo workshop days\nbusiness logic or API integration"]
+    L["L — 3–4 WD\nthree to four workshop days\ncomplex workflow or integration"]
+    XL["XL — must decompose\ncannot fit in one cycle\nbreak into M or L first"]
+  end
+
+  AI["AI adjustment: established patterns\nmay size down one step (e.g. M → S)"]
+  AI -.->|applies to| XS
+  AI -.->|applies to| S
+  AI -.->|applies to| M
+
+  subgraph Capacity["Cycle Capacity (4 Workshop Days per cycle)"]
+    WD1["WD 1 — planned feature work"]
+    WD2["WD 2 — planned feature work"]
+    WD3["WD 3 — planned feature work"]
+    Buffer["WD 4 — buffer\nopen items & scope adjustments"]
+  end
+
+  WD1 & WD2 & WD3 -->|"3 WD committed delivery capacity"| Handover["Feature Handover"]
+  Buffer -->|"absorbs surprises"| Handover
+
+  subgraph Formula["Project-Level Estimation"]
+    Scope["Σ all feature WD\n(sized at Discovery)"]
+    MinCycles["÷ 3 = minimum cycle count"]
+    Estimate["× 1.25 contingency\n= estimated cycle count"]
+    Scope --> MinCycles --> Estimate
+  end

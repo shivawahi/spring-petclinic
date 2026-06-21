@@ -1,0 +1,59 @@
+<svg viewBox="0 0 860 175" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif" role="img" aria-label="Build Cycle Flowchart: Cycle Plan through Planning, Preparation, Build Workshop, Wrap Up to Production Deployment">
+  <!-- White background — ensures readability in both light and dark mode -->
+  <rect width="860" height="175" fill="#FFFFFF"/>
+  <!-- Cycle Plan (input) -->
+  <rect x="25" y="44" width="88" height="76" rx="5" fill="#FCFCD3" stroke="#D4D03A" stroke-width="2"/>
+  <text x="69" y="68" font-size="11" font-weight="700" fill="#1B242B" text-anchor="middle">Cycle</text>
+  <text x="69" y="83" font-size="11" font-weight="700" fill="#1B242B" text-anchor="middle">Plan</text>
+  <text x="69" y="109" font-size="9" fill="#4A5568" text-anchor="middle" font-style="italic">input</text>
+  <!-- Arrow to Planning -->
+  <path d="M113 82 L120 82" stroke="#4A5568" stroke-width="2"/>
+  <polygon points="120,76 129,82 120,88" fill="#4A5568"/>
+  <!-- Planning -->
+  <rect x="129" y="38" width="136" height="88" rx="5" fill="#DFF3F8" stroke="#80DBEB" stroke-width="2"/>
+  <text x="197" y="56" font-size="12" font-weight="700" fill="#1B242B" text-anchor="middle">Planning</text>
+  <line x1="139" y1="64" x2="265" y2="64" stroke="#80DBEB" stroke-width="1"/>
+  <text x="197" y="78" font-size="9" fill="#4A5568" text-anchor="middle">Agree scope &amp; outcomes</text>
+  <text x="197" y="91" font-size="9" fill="#4A5568" text-anchor="middle">Confirm stakeholders</text>
+  <text x="197" y="104" font-size="9" fill="#4A5568" text-anchor="middle">Schedule workshop time</text>
+  <!-- Arrow to Preparation -->
+  <path d="M265 82 L272 82" stroke="#4A5568" stroke-width="2"/>
+  <polygon points="272,76 281,82 272,88" fill="#4A5568"/>
+  <!-- Preparation -->
+  <rect x="281" y="38" width="136" height="88" rx="5" fill="#DFF3F8" stroke="#80DBEB" stroke-width="2"/>
+  <text x="349" y="56" font-size="12" font-weight="700" fill="#1B242B" text-anchor="middle">Preparation</text>
+  <line x1="291" y1="64" x2="417" y2="64" stroke="#80DBEB" stroke-width="1"/>
+  <text x="349" y="78" font-size="9" fill="#4A5568" text-anchor="middle">Gather documentation</text>
+  <text x="349" y="91" font-size="9" fill="#4A5568" text-anchor="middle">Prep prototype &amp; materials</text>
+  <text x="349" y="104" font-size="9" fill="#4A5568" text-anchor="middle">Create loose agenda</text>
+  <!-- Arrow to Build Workshop -->
+  <path d="M417 82 L424 82" stroke="#4A5568" stroke-width="2"/>
+  <polygon points="424,76 433,82 424,88" fill="#4A5568"/>
+  <!-- Build Workshop -->
+  <rect x="433" y="22" width="156" height="120" rx="5" fill="#C5E8E1" stroke="#6CC4B0" stroke-width="2"/>
+  <text x="511" y="42" font-size="12" font-weight="700" fill="#1B242B" text-anchor="middle">Build Workshop</text>
+  <line x1="443" y1="51" x2="579" y2="51" stroke="#6CC4B0" stroke-width="1"/>
+  <text x="511" y="65" font-size="9" fill="#4A5568" text-anchor="middle">4 half-days with stakeholders</text>
+  <text x="511" y="78" font-size="9" fill="#4A5568" text-anchor="middle">AI-assisted implementation</text>
+  <text x="511" y="91" font-size="9" fill="#4A5568" text-anchor="middle">Working software each day</text>
+  <text x="511" y="108" font-size="9" fill="#4A5568" text-anchor="middle">AM: build together</text>
+  <text x="511" y="121" font-size="9" fill="#4A5568" text-anchor="middle">PM: team refines</text>
+  <!-- Arrow to Wrap Up -->
+  <path d="M589 82 L596 82" stroke="#4A5568" stroke-width="2"/>
+  <polygon points="596,76 605,82 596,88" fill="#4A5568"/>
+  <!-- Wrap Up -->
+  <rect x="605" y="38" width="136" height="88" rx="5" fill="#DFF3F8" stroke="#80DBEB" stroke-width="2"/>
+  <text x="673" y="56" font-size="12" font-weight="700" fill="#1B242B" text-anchor="middle">Wrap Up</text>
+  <line x1="615" y1="64" x2="741" y2="64" stroke="#80DBEB" stroke-width="1"/>
+  <text x="673" y="78" font-size="9" fill="#4A5568" text-anchor="middle">Fix loose ends</text>
+  <text x="673" y="91" font-size="9" fill="#4A5568" text-anchor="middle">Organize documentation</text>
+  <text x="673" y="104" font-size="9" fill="#4A5568" text-anchor="middle">Prepare release notes</text>
+  <!-- Arrow to Production -->
+  <path d="M741 82 L748 82" stroke="#4A5568" stroke-width="2"/>
+  <polygon points="748,76 757,82 748,88" fill="#4A5568"/>
+  <!-- Production Deployment (output) -->
+  <rect x="757" y="44" width="78" height="76" rx="5" fill="#EAF7F3" stroke="#6CC4B0" stroke-width="2"/>
+  <text x="796" y="70" font-size="9" font-weight="700" fill="#1B242B" text-anchor="middle">Production</text>
+  <text x="796" y="84" font-size="9" font-weight="700" fill="#1B242B" text-anchor="middle">Deployment</text>
+  <text x="796" y="109" font-size="9" fill="#4A5568" text-anchor="middle" font-style="italic">output</text>
+</svg>

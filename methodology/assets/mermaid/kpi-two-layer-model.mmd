@@ -1,0 +1,44 @@
+---
+title: AIRE Build KPI Architecture
+---
+%%
+  Semantic source for kpi-two-layer-model.svg.
+  Shows how Process Health KPIs feed Business Value KPIs,
+  and the Baseline → Target → Actual measurement lifecycle.
+%%
+
+graph LR
+  subgraph PH["Process Health KPIs — internal execution measurement"]
+    D["D — Discovery Efficiency\nDuration · skeleton · prototype coverage · sign-off rate"]
+    B["B — Build Cycle Performance\nDuration · scope completion · acceptance · defects"]
+    A["A — AI-Amplified Delivery\nThroughput · team size ratio · AI contribution · growth"]
+    L["L — Learning & Decision Velocity\nOpen item resolution · attendance · context currency"]
+    Q["Q — Quality & Security\nTest coverage · security compliance · pipeline health"]
+  end
+
+  subgraph BV["Business Value KPIs — client-facing outcome measurement"]
+    R["Revenue Impact\nTime to market · features per cycle · new capabilities"]
+    C["Cost Avoidance\nDev hours per feature · rework savings · QA automation"]
+    Ri["Risk Reduction\nVulnerabilities · production incidents · compliance gaps"]
+    O["Operational Efficiency\nDeployment frequency · lead time · productivity multiplier"]
+  end
+
+  D --> R
+  B --> R
+  B --> C
+  B --> Ri
+  B --> O
+  A --> R
+  A --> C
+  A --> O
+  L --> O
+  Q --> C
+  Q --> Ri
+  Q --> O
+
+  subgraph BTA["Measurement Lifecycle"]
+    Baseline["Baseline\nClient starting point\ncaptured at Discovery"]
+    Target["Target\nCommitted improvement\nset at Cycle 1 Planning"]
+    Actual["Actual\nMeasured outcome\nthe client's ROI story"]
+    Baseline --> Target --> Actual
+  end

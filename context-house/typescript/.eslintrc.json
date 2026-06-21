@@ -1,0 +1,35 @@
+{
+  // This implements the default 3Pillar lint rules for typescript
+  "env": {
+    "browser": true,
+    "es2021": true,
+    "node": true
+  },
+  "extends": [
+    "eslint:recommended",
+    "plugin:@typescript-eslint/recommended",
+    "plugin:@typescript-eslint/recommended-requiring-type-checking",
+    "prettier"
+  ],
+  "parser": "@typescript-eslint/parser",
+  "plugins": ["@typescript-eslint", "security-node"],
+  "rules": {
+    "security-node/no-unsupported-usage": "error",
+    "security-node/no-exposure-of-sensitive-data": "error",
+    "security-node/no-insecure-randomness": "error",
+    "@typescript-eslint/explicit-function-return-type": "error",
+    "@typescript-eslint/explicit-module-boundary-types": "error",
+    "@typescript-eslint/prefer-readonly-parameter-types": "error",
+    "@typescript-eslint/explicit-member-accessibility": "error",
+    "@typescript-eslint/no-explicit-any": ["warn", { "ignoreRestArgs": true }],
+    "no-console": "warn",
+    "max-len": ["error", 80],
+    "padding-line-between-statements": [
+      "error",
+      { "blankLine": "always", "prev": "const-let-decl", "next": "*" }
+    ]
+  },
+  "parserOptions": {
+    "project": "./tsconfig.json"
+  }
+}

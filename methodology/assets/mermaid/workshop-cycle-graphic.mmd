@@ -1,0 +1,46 @@
+%%{
+  init: {
+    "theme": "base",
+    "themeVariables": {
+      "primaryColor": "#C5E8E1",
+      "primaryTextColor": "#1B242B",
+      "primaryBorderColor": "#6CC4B0",
+      "lineColor": "#4A5568",
+      "secondaryColor": "#FDFCE8",
+      "tertiaryColor": "#DFF3F8"
+    }
+  }
+}%%
+
+%%
+  AIRE Build — Workshop Cycle Graphic (intent source)
+  This file captures the SEMANTIC FLOW of workshop-cycle-graphic.svg.
+  It is the authoritative statement of what the diagram means.
+  The SVG is a styled rendering of this intent — any restyled version
+  must preserve the directed relationships expressed here.
+
+  Flow summary:
+    Discovery  →  [feeds scope into]  →  Build Cycle
+    Build Cycle →  [each cycle produces] →  Deployment
+
+  The Build Cycle is a repeating loop of 4 phases (counterclockwise in the SVG):
+    Prepare → Build Workshop → Wrap Up → Plan → (repeat)
+%%
+
+flowchart LR
+  Discovery["**Discovery**\nA series of Build Cycles defines\nan overall scope and determines\nan initial scope for each cycle"]
+
+  subgraph BuildCycle ["⟳  Build Cycle  ·  2–3 weeks per cycle"]
+    direction TB
+    Prepare["**Prepare**\nReview scope, analyze available\ndocumentation, create loose agenda"]
+    BuildWorkshop["**Build Workshop**\n2 full days / 4 half days of intensive\nstakeholder and build engagement"]
+    WrapUp["**Wrap Up**\nFix loose ends, organize\ndocumentation, prepare for deployment"]
+    Plan["**Plan**\nAgree scope and outcome of cycle,\ndetermine needed stakeholders,\nschedule workshop time"]
+
+    Prepare --> BuildWorkshop --> WrapUp --> Plan --> Prepare
+  end
+
+  Deployment["**Deployment**\nEach Build Cycle ends with the\nproduction deployment of the\ndeveloped code"]
+
+  Discovery -- "feeds scope\ninto cycle" --> BuildCycle
+  BuildCycle -- "each cycle\nproduces" --> Deployment

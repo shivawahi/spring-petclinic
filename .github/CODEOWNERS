@@ -1,0 +1,22 @@
+# ---
+# classification: "Proprietary"
+# license: "Proprietary - 3Pillar Background IP"
+# ---
+#
+# PROPERTY OF 3PILLAR GLOBAL, INC. - CONFIDENTIAL & PROPRIETARY
+#
+# This file contains 3Pillar Pre-Existing Materials. When used in client
+# deliveries, this component is licensed pursuant to the Master Services
+# Agreement between 3Pillar Global and the client.
+#
+# Unauthorized use, reproduction, or distribution is strictly prohibited.
+
+# CODEOWNERS — aire-build
+#
+# All pull requests require review and approval from at least one of the
+# listed code owners before merging into any protected branch.
+#
+# See: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owners for everything in the repository
+* @scott-d-young @derektiffany

@@ -1,0 +1,29 @@
+---
+title: Downstream Sync Governance Model
+---
+%%
+  Semantic source for downstream-sync-model.svg.
+  Captures the three-category sync model and how must-sync propagates
+  governance standards (including review culture) to all downstream repos.
+%%
+
+graph LR
+  Template["aire-build\ntemplate repo\n(3PillarGlobal/aire-build)"]
+
+  subgraph Categories["Sync Categories"]
+    MustSync["must-sync\nalways applied\n---\nmethodology/ · .ai/rules/\nsecurity/ · .github/workflows/\n★ review-culture.md"]
+    Customize["customize\nreview diffs\n---\nREADME.md · AGENTS.md\ncontext-house/**"]
+    Scaffold["scaffold-only\nproject-owned\n---\nbuild-cycles/ · discovery/\nsolution/"]
+  end
+
+  Downstream["client project\ndownstream repo\n(×N engagements)"]
+
+  Template -->|"automatic\nupdates"| MustSync
+  Template -.->|"review &\nmerge selectively"| Customize
+  Template -.-|"never syncs\nafter creation"| Scaffold
+
+  MustSync -->|"applied automatically\nat each sync"| Downstream
+  Customize -.->|"after team review"| Downstream
+
+  Governance["Governance Propagation:\nWhen 3Pillar updates review standards,\nevery engagement inherits them at next sync"]
+  MustSync --- Governance

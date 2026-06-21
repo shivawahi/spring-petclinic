@@ -1,0 +1,18 @@
+# AIRE Build - gitleaks configuration
+# Secret scanning configuration for the AIRE Build template repository.
+# See docs/secret-scanning.md for usage details.
+
+title = "AIRE Build gitleaks config"
+
+[allowlist]
+  description = "Allowlist for AIRE Build template placeholders"
+
+  # Template placeholder patterns like {{CLIENT_LEGAL_NAME}}, {{DATE}}, {{YEAR}}
+  # These appear throughout templates/ and docs/ as intentional placeholders.
+  regexes = [
+    '''(\{\{[A-Z_]+\}\})''',
+  ]
+
+  paths = [
+    '''\.gitleaks\.toml$''',
+  ]

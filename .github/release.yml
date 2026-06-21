@@ -1,0 +1,19 @@
+changelog:
+  exclude:
+    labels:
+      - duplicate
+      - invalid
+      - wontfix
+  categories:
+    - title: "Must-Sync Changes"
+      labels:
+        - "sync: must-sync"
+    - title: "Customize-File Changes"
+      labels:
+        - "sync: customize"
+    - title: "Scaffold-Only Changes"
+      labels:
+        - "sync: scaffold-only"
+    - title: "Other Changes"
+      labels:
+        - "sync: other"

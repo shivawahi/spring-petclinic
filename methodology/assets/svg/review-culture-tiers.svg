@@ -1,0 +1,99 @@
+<svg viewBox="0 0 720 334" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif" role="img" aria-label="Review Culture Tiers: governance rigor scales from Tier 1 Discovery (lightweight) through Tier 2 Build Cycles (standard) to Tier 3 Deployment (strict)">
+
+  <!-- White background — ensures readability in both light and dark mode -->
+  <rect width="720" height="334" fill="#FFFFFF"/>
+  <!-- TITLE -->
+  <text x="360" y="20" font-size="14" font-weight="700" fill="#1B242B" text-anchor="middle">Review Culture Tiers</text>
+  <text x="360" y="34" font-size="9" fill="#718096" text-anchor="middle" font-style="italic">governance rigor scales with the phase — each tier builds on the one before</text>
+
+  <!-- ═══════════════════════════════════════════════════
+       TIER 1 — Discovery / Innovation (x=15, w=214)
+       ═══════════════════════════════════════════════════ -->
+  <!-- Header -->
+  <rect x="15" y="42" width="214" height="38" rx="4 4 0 0" fill="#DFF3F8" stroke="#80DBEB" stroke-width="1.5"/>
+  <text x="122" y="59" font-size="11" font-weight="700" fill="#1B242B" text-anchor="middle">Tier 1</text>
+  <text x="122" y="73" font-size="9" fill="#4A5568" text-anchor="middle">Discovery / Innovation</text>
+  <!-- Body -->
+  <rect x="15" y="80" width="214" height="222" rx="0 0 4 4" fill="#FFFFFF" stroke="#80DBEB" stroke-width="1.5"/>
+  <!-- Rigor badge -->
+  <rect x="25" y="88" width="84" height="20" rx="3" fill="#DFF3F8" stroke="#80DBEB" stroke-width="1"/>
+  <text x="67" y="102" font-size="9" font-weight="700" fill="#4A5568" text-anchor="middle">Lightweight</text>
+  <!-- Requirements -->
+  <text x="25" y="126" font-size="9" fill="#4A5568">○  Branch protection optional</text>
+  <text x="25" y="142" font-size="9" fill="#4A5568">○  Methodology alignment focus</text>
+  <text x="25" y="158" font-size="9" fill="#4A5568">○  Clarity and direction check</text>
+  <text x="25" y="174" font-size="9" fill="#4A5568">○  Review prefix conventions</text>
+  <text x="25" y="190" font-size="9" fill="#4A5568">   encouraged, not required</text>
+  <line x1="25" y1="200" x2="219" y2="200" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="25" y="215" font-size="8.5" fill="#718096">Not required at this tier:</text>
+  <text x="25" y="229" font-size="8.5" fill="#A0AEC0">CI checks (optional)</text>
+  <text x="25" y="242" font-size="8.5" fill="#A0AEC0">Agentic pre-review (optional)</text>
+  <text x="25" y="255" font-size="8.5" fill="#A0AEC0">Required approvals (optional)</text>
+  <line x1="25" y1="265" x2="219" y2="265" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="122" y="280" font-size="8" fill="#718096" text-anchor="middle" font-style="italic">focus: alignment &amp; direction</text>
+
+  <!-- ═══════════════════════════════════════════════════
+       TIER 2 — Build Cycles (x=253, w=214)
+       ═══════════════════════════════════════════════════ -->
+  <!-- Header -->
+  <rect x="253" y="42" width="214" height="38" rx="4 4 0 0" fill="#C5E8E1" stroke="#6CC4B0" stroke-width="1.5"/>
+  <text x="360" y="59" font-size="11" font-weight="700" fill="#1B242B" text-anchor="middle">Tier 2</text>
+  <text x="360" y="73" font-size="9" fill="#1B242B" text-anchor="middle">Build Cycles</text>
+  <!-- Body -->
+  <rect x="253" y="80" width="214" height="222" rx="0 0 4 4" fill="#FFFFFF" stroke="#6CC4B0" stroke-width="1.5"/>
+  <!-- Rigor badge -->
+  <rect x="263" y="88" width="70" height="20" rx="3" fill="#C5E8E1" stroke="#6CC4B0" stroke-width="1"/>
+  <text x="298" y="102" font-size="9" font-weight="700" fill="#1B242B" text-anchor="middle">Standard</text>
+  <!-- All Tier 1 note -->
+  <text x="263" y="122" font-size="8.5" fill="#718096" font-style="italic">All Tier 1, plus:</text>
+  <!-- Requirements -->
+  <text x="263" y="138" font-size="9" fill="#4A5568">✓  Branch protection enforced</text>
+  <text x="263" y="154" font-size="9" fill="#4A5568">✓  Required reviewer approval(s)</text>
+  <text x="263" y="170" font-size="9" fill="#4A5568">✓  CI checks must pass</text>
+  <text x="263" y="186" font-size="9" fill="#4A5568">✓  Agentic pre-review (self-review</text>
+  <text x="263" y="199" font-size="9" fill="#4A5568">    before opening PR)</text>
+  <text x="263" y="215" font-size="9" fill="#4A5568">✓  Review prefix conventions</text>
+  <text x="263" y="228" font-size="9" fill="#4A5568">    (nit: question: issue: praise:)</text>
+  <line x1="263" y1="238" x2="457" y2="238" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="263" y="253" font-size="8.5" fill="#718096">Tooling requirement:</text>
+  <text x="263" y="267" font-size="8.5" fill="#4A5568">Branch protection rules configured</text>
+  <line x1="263" y1="278" x2="457" y2="278" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="360" y="287" font-size="8" fill="#718096" text-anchor="middle" font-style="italic">focus: delivery quality &amp; consistency</text>
+
+  <!-- ═══════════════════════════════════════════════════
+       TIER 3 — Deployment (x=491, w=214)
+       ═══════════════════════════════════════════════════ -->
+  <!-- Header -->
+  <rect x="491" y="42" width="214" height="38" rx="4 4 0 0" fill="#1B242B" stroke="#1B242B" stroke-width="1.5"/>
+  <text x="598" y="59" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Tier 3</text>
+  <text x="598" y="73" font-size="9" fill="#A0AEC0" text-anchor="middle">Deployment</text>
+  <!-- Body -->
+  <rect x="491" y="80" width="214" height="222" rx="0 0 4 4" fill="#FFFFFF" stroke="#1B242B" stroke-width="1.5"/>
+  <!-- Rigor badge -->
+  <rect x="501" y="88" width="52" height="20" rx="3" fill="#1B242B" stroke="#1B242B" stroke-width="1"/>
+  <text x="527" y="102" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">Strict</text>
+  <!-- All Tier 2 note -->
+  <text x="501" y="122" font-size="8.5" fill="#718096" font-style="italic">All Tier 2, plus:</text>
+  <!-- Requirements -->
+  <text x="501" y="138" font-size="9" fill="#4A5568">★  Security review required</text>
+  <text x="501" y="154" font-size="9" fill="#4A5568">★  CODEOWNERS approval</text>
+  <text x="501" y="170" font-size="9" fill="#4A5568">★  Change-size discipline</text>
+  <text x="501" y="183" font-size="9" fill="#4A5568">    (≤ 400 LOC or AI summary)</text>
+  <text x="501" y="199" font-size="9" fill="#4A5568">★  Agentic review posted to PR</text>
+  <text x="501" y="215" font-size="9" fill="#4A5568">    (initial + re-review on push)</text>
+  <text x="501" y="228" font-size="9" fill="#4A5568">    "Suggested for human review"</text>
+  <text x="501" y="241" font-size="9" fill="#4A5568">    section required in review</text>
+  <line x1="501" y1="251" x2="695" y2="251" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="501" y="265" font-size="8.5" fill="#718096">Tooling requirement:</text>
+  <text x="501" y="276" font-size="8.5" fill="#4A5568">CODEOWNERS + security scanning</text>
+  <line x1="501" y1="281" x2="695" y2="281" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="598" y="291" font-size="8" fill="#718096" text-anchor="middle" font-style="italic">focus: safety &amp; auditability</text>
+
+  <!-- ═══════════════════════════════════════════════════
+       ESCALATION ARROW (bottom)
+       ═══════════════════════════════════════════════════ -->
+  <line x1="15" y1="317" x2="700" y2="317" stroke="#CBD5E0" stroke-width="1.5"/>
+  <polygon points="697,313 708,317 697,321" fill="#CBD5E0"/>
+  <text x="360" y="329" font-size="8.5" fill="#A0AEC0" text-anchor="middle">governance rigor escalates with deployment risk →</text>
+
+</svg>

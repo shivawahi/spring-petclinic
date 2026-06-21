@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AIRE Build — Workshop Cycle Graphic
+  Recreated from workshop-cycle-graphic.png as crisp SVG.
+  Counterclockwise flow: Prepare → Build Workshop → Wrap Up → Plan → Prepare
+
+  DRAWING ORDER (intentional):
+    1. Chevron arrows drawn FIRST
+    2. Ring drawn ON TOP — so the ring visually "sits between" the two chevron arrows,
+       with its lower-left touching the Discovery tip and its lower-right flush with
+       the Deployment tail. This spatial relationship IS the flow story.
+-->
+<svg viewBox="0 0 940 415" xmlns="http://www.w3.org/2000/svg"
+     font-family="Helvetica Neue, Arial, sans-serif"
+     role="img" aria-label="AIRE Build Workshop Cycle: Discovery feeds into the repeating Build Cycle of Prepare, Build Workshop, Wrap Up, and Plan phases, producing Deployment outputs">
+
+  <title>AIRE Build — Workshop Cycle Graphic</title>
+  <desc>
+    Flow diagram showing the AIRE Build methodology cycle structure.
+    Source intent: methodology/assets/svg/workshop-cycle-graphic.intent.md
+
+    FOUR CHEVRON SHAPES convey the flow — no connector lines needed:
+      1. Left straight chevron  — Discovery phase (pointing right)
+      2. Left arc chevron       — Build Cycle upper-left (Wrap Up → Prepare, CCW)
+      3. Right arc chevron      — Build Cycle upper-right (Prepare → Plan, CCW)
+      4. Right straight chevron — Deployment phase (pointing right)
+
+    The two arc chevrons overlap at the bottom of the ring, forming a closed
+    solid ring. The only visible gap is at the top (~260°–280°) where the
+    counterclockwise arrowhead sits. Discovery feeds into the ring via a
+    smoothing segment at the lower-left; Deployment exits at the lower-right,
+    hidden behind the arc overlap (productive ambiguity — see intent doc).
+
+    BUILD CYCLE phases (counterclockwise):
+      Prepare (~320°, upper-right) — Review scope, analyze docs, create loose agenda
+      Build Workshop (~220°, upper-left) — 2 full days / 4 half days, intensive engagement
+      Wrap Up (~145°, lower-left)  — Fix loose ends, organize docs, prepare for deployment
+      Plan (~35°, lower-right)     — Agree scope/outcome, determine stakeholders, schedule
+
+    DRAWING ORDER: Straight chevrons first, arc chevrons on top — ring visually
+    sits between the two straight arrows at their docking points.
+  </desc>
+
+  <!-- Background -->
+  <rect width="940" height="415" fill="#FFFFFF"/>
+
+  <!--
+    ══════════════════════════════════════════════
+    SMOOTHING SEGMENT FILL — drawn early (behind Discovery arrow and arcs)
+    Teal fill only, no stroke. White border drawn separately after Arc 2 (below).
+    Teal rectangle spanning x=80–470, y=285–335 (50px = ring band thickness).
+    Top y=285 = ring inner bottom (center 190 + inner R 95). Bottom y=335 = ring outer bottom.
+    Extends left under the Discovery arrow body (yellow arrow drawn on top covers x=80–340).
+    Extends right to ring horizontal center (x=470), where Arc 1 begins conceptually.
+    Visible teal region: x=340–470 (from Discovery tip to ring center).
+    ══════════════════════════════════════════════
+  -->
+  <rect x="80" y="285" width="390" height="50" fill="#C5E8E1"/>
+
+  <!--
+    ══════════════════════════════════════════════
+    DISCOVERY ARROW — drawn on top of smoothing segment; behind arc chevrons
+    Right-pointing chevron. Left tail at x=80 (inset to leave room for Discovery label at x=10).
+    Body: x=80–318, y=285–335 (50px = ring band thickness). Tip at (348, 310). Wings 15px above/below body.
+    Top y=285 = ring inner bottom. Bottom y=335 = ring outer bottom.
+    ══════════════════════════════════════════════
+  -->
+  <polygon points="80,285 318,285 318,270 348,310 318,350 318,335 80,335"
+           fill="#FDFCE8" stroke="#FFFFFF" stroke-width="2"/>
+
+  <!--
+    ══════════════════════════════════════════════
+    DEPLOYMENT ARROW — drawn FIRST so arc chevrons sit on top
+    Right-pointing chevron. Left edge at x=470 (ring horizontal center, where Arc 1 ends).
+    Body: x=470–830, y=285–335 (50px = ring band thickness). Right tip at (860, 310). Wings 15px above/below body.
+    Top y=285 = ring inner bottom. Bottom y=335 = ring outer bottom.
+    Tip x=860 inset from canvas right edge to leave room for right-anchored Deployment label at x=930.
+    Left junction with Build Workshop/Wrap Up arc is hidden behind arc overlap at ring bottom.
+    ══════════════════════════════════════════════
+  -->
+  <polygon points="470,285 830,285 830,270 860,310 830,350 830,335 470,335"
+           fill="#FDFCE8" stroke="#FFFFFF" stroke-width="2"/>
+
+  <!--
+    ══════════════════════════════════════════════
+    ARC CHEVRONS — two annular arc paths forming the Build Cycle ring.
+    Open at the bottom: the straight Discovery/Deployment chevrons dock into the openings.
+    Open at top (260°–280°): gap holds the counterclockwise arrowhead.
+
+    Outer R=145, Inner R=95, Center (470, 190).
+
+    Opening angles chosen so the outer ring circle passes through y=321
+    (= straight chevron center), creating a direct visual dock:
+      At y=321: x = 470 ± sqrt(145²−131²) = 470 ± 62.2 → x=407.8 (left), x=532.2 (right)
+      Left  opening ~115.4°: cos=−0.429, sin=0.903 → outer (407.8, 321), inner (429.2, 275.8)
+      Right opening  ~64.6°: cos= 0.429, sin=0.903 → outer (532.2, 321), inner (510.8, 275.8)
+      Top gap left   260°:   cos=−0.174, sin=−0.985 → outer (444.8, 47.2), inner (453.5, 96.4)
+      Top gap right  280°:   cos= 0.174, sin=−0.985 → outer (495.2, 47.2), inner (486.5, 96.4)
+
+    Arc 1: right opening (64.6°) → CCW up right side and over top → gap right edge (280°)
+    Arc 2: gap left edge (260°)  → CCW down left side → left opening (115.4°)
+    Each arc spans ~144.6° CCW. Together with the 20° top gap they cover ~310°.
+
+    Phase dots remain at their clock positions (all within arc coverage):
+      Prepare ~320°, Plan ~35°, Build Workshop ~220°, Wrap Up ~145°
+    ══════════════════════════════════════════════
+  -->
+
+  <!--
+    Arc chevrons — bottom overlap fix (intent v1.5)
+    Each arc extends 20° past the geometric bottom (90° in SVG trig / 6 o'clock):
+      Arc 1 starts at 110° (lower-left),  sweeps CCW 190° to 280° (top-right of gap)
+      Arc 2 starts at 260° (top-left of gap), sweeps CCW 190° to 70° (lower-right)
+    Overlap zone: 70°–110° (40° centered at 90°). large-arc=1 because span > 180°.
+  -->
+
+  <!-- Arc 1: lower-left (110°, outer 420,326) → CCW over right side and top → 270° (outer 470,45) -->
+  <path d="M 420.4,326.3 A 145,145 0 1,0 470,45 L 470,95 A 95,95 0 1,1 437.5,279.3 Z"
+        fill="#C5E8E1"/>
+
+  <!-- Arc 2: 270° (outer 470,45) → CCW down left side and past bottom → lower-right (70°, outer 519,326) -->
+  <path d="M 470,45 A 145,145 0 1,0 519.6,326.3 L 502.5,279.3 A 95,95 0 1,1 470,95 Z"
+        fill="#C5E8E1"/>
+
+  <!-- SMOOTHING SEGMENT BORDER — drawn after Arc 2 so white outline is visible on top of Arc 2.
+       Open path traces top → left → bottom only (no Z). Right edge (x=470) left unbordered
+       so the smoothing segment transitions seamlessly into Arc 1, matching the Arc 1 → Arrowhead
+       technique at the top of the ring. -->
+  <path d="M 470,285 L 80,285 L 80,335 L 470,335" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+
+  <!--
+    Arrowhead at 270° (ring vertical centerline x=470), pointing counterclockwise (left).
+    Drawn on top of Arc 2 — overlaps Arc 2 for seamless Arc 1 → Arrowhead → Arc 2 transition.
+    Wing tips at 270°: outer (470,45), inner (470,95). No body extending back into Arc 1.
+    Wing extension: 15px above outer (y=45→30) and below inner (y=95→110).
+    Tip: 30px left of wing x → (440,70). Mid y = (45+95)/2 = 70.
+    White border on 3 sides only (open path, no Z) — base edge (x=470, y=95→45) left unbordered
+    so the arrowhead flows seamlessly from Arc 1 with no visible separation at the base.
+  -->
+  <polygon points="470,45  470,30  440,70  470,110  470,95" fill="#C5E8E1"/>
+  <path d="M 470,45 L 470,30 L 440,70 L 470,110 L 470,95" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+
+  <!-- CENTER LABEL -->
+  <text x="470" y="184" font-size="22" font-weight="700"
+        fill="#1B242B" text-anchor="middle">Build Cycle</text>
+  <text x="470" y="207" font-size="13"
+        fill="#4A5568" text-anchor="middle">2 – 3 weeks for a cycle</text>
+
+  <!--
+    ══════════════════════════════════════════════
+    PHASE DOTS on outer ring (R=145) + connector lines to labels
+      Prepare      320°: (581, 97)
+      Plan          35°: (589, 273)
+      Build Workshop220°: (359, 97)
+      Wrap Up      145°: (351, 273)
+    ══════════════════════════════════════════════
+  -->
+
+  <!-- Prepare (upper-right) -->
+  <polyline points="680,82 625,82 581,97" fill="none" stroke="#4A5568" stroke-width="1.5"/>
+  <circle cx="581" cy="97"  r="5" fill="#1B242B"/>
+
+  <!-- Plan (lower-right) -->
+  <polyline points="680,225 630,225 589,273" fill="none" stroke="#4A5568" stroke-width="1.5"/>
+  <circle cx="589" cy="273" r="5" fill="#1B242B"/>
+
+  <!-- Build Workshop (upper-left) -->
+  <polyline points="300,82 325,82 359,97" fill="none" stroke="#4A5568" stroke-width="1.5"/>
+  <circle cx="359" cy="97"  r="5" fill="#1B242B"/>
+
+  <!-- Wrap Up (lower-left) -->
+  <polyline points="235,225 295,225 351,273" fill="none" stroke="#4A5568" stroke-width="1.5"/>
+  <circle cx="351" cy="273" r="5" fill="#1B242B"/>
+
+  <!-- Discovery arrow dot + connector line (bent: dot → elbow → label) -->
+  <polyline points="175,310 115,310 48,344" fill="none" stroke="#4A5568" stroke-width="1.5"/>
+  <circle cx="175" cy="310" r="5" fill="#1B242B"/>
+
+  <!-- Deployment arrow dot + connector line (bent: dot → elbow → label) -->
+  <polyline points="770,310 830,310 882,344" fill="none" stroke="#4A5568" stroke-width="1.5"/>
+  <circle cx="770" cy="310" r="5" fill="#1B242B"/>
+
+  <!--
+    ══════════════════════════════════════════════
+    PHASE LABELS — RIGHT
+    ══════════════════════════════════════════════
+  -->
+
+  <!-- Prepare -->
+  <text x="680" y="79"  font-size="16" font-weight="700" fill="#1B242B">Prepare</text>
+  <text x="680" y="96"  font-size="11" fill="#4A5568">Review scope, analyze available</text>
+  <text x="680" y="110" font-size="11" fill="#4A5568">documentation, create loose</text>
+  <text x="680" y="124" font-size="11" fill="#4A5568">agenda</text>
+
+  <!-- Plan -->
+  <text x="680" y="222" font-size="16" font-weight="700" fill="#1B242B">Plan</text>
+  <text x="680" y="239" font-size="11" fill="#4A5568">Agree scope and outcome of</text>
+  <text x="680" y="253" font-size="11" fill="#4A5568">cycle, determine needed</text>
+  <text x="680" y="267" font-size="11" fill="#4A5568">stakeholders, schedule</text>
+  <text x="680" y="281" font-size="11" fill="#4A5568">workshop time</text>
+
+  <!--
+    ══════════════════════════════════════════════
+    PHASE LABELS — LEFT
+    ══════════════════════════════════════════════
+  -->
+
+  <!-- Build Workshop -->
+  <text x="170" y="79"  font-size="16" font-weight="700" fill="#1B242B">Build Workshop</text>
+  <text x="170" y="96"  font-size="11" fill="#4A5568">2 full days/ 4 half days of</text>
+  <text x="170" y="110" font-size="11" fill="#4A5568">intensive stakeholder and build</text>
+  <text x="170" y="124" font-size="11" fill="#4A5568">engagement</text>
+
+  <!-- Wrap Up -->
+  <text x="170" y="222" font-size="16" font-weight="700" fill="#1B242B">Wrap Up</text>
+  <text x="170" y="239" font-size="11" fill="#4A5568">Fix loose ends, organize</text>
+  <text x="170" y="253" font-size="11" fill="#4A5568">documentation, prepare for</text>
+  <text x="170" y="267" font-size="11" fill="#4A5568">deployment.</text>
+
+  <!-- Discovery label (below arrow) -->
+  <text x="10"  y="361" font-size="16" font-weight="700" fill="#1B242B">Discovery</text>
+  <text x="10"  y="378" font-size="10" fill="#4A5568">A series of Build Cycles defines an</text>
+  <text x="10"  y="391" font-size="10" fill="#4A5568">overall scope and determines an</text>
+  <text x="10"  y="404" font-size="10" fill="#4A5568">initial scope for each cycle</text>
+
+  <!-- Deployment label (below arrow) -->
+  <text x="930" y="361" font-size="16" font-weight="700" fill="#1B242B" text-anchor="end">Deployment</text>
+  <text x="930" y="378" font-size="10" fill="#4A5568" text-anchor="end">Each Build Cycle ends with the</text>
+  <text x="930" y="391" font-size="10" fill="#4A5568" text-anchor="end">production deployment of the</text>
+  <text x="930" y="404" font-size="10" fill="#4A5568" text-anchor="end">developed code.</text>
+
+</svg>

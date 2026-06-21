@@ -1,24 +1,33 @@
-# top-most EditorConfig file
+# EditorConfig — https://editorconfig.org
+# Baseline editor-level consistency for all contributors.
+
 root = true
 
 [*]
 charset = utf-8
 end_of_line = lf
 insert_final_newline = true
-indent_style = space
-
-[*.{java,xml}]
-indent_size = 4
 trim_trailing_whitespace = true
-indent_style = tab
-tab_width = 4
 
-[{pom,wro}.xml]
-indent_size = 2
+[*.md]
 indent_style = space
+indent_size = 2
+# This repo does not use trailing double-spaces for line breaks,
+# so trimming trailing whitespace is safe.
+trim_trailing_whitespace = true
 
-[*.{html,sql,less}]
+[*.{yml,yaml}]
+indent_style = space
 indent_size = 2
 
-[*.gradle]
+[*.{json,jsonc}]
+indent_style = space
 indent_size = 2
+
+[*.sh]
+indent_style = space
+indent_size = 2
+end_of_line = lf
+
+[Makefile]
+indent_style = tab

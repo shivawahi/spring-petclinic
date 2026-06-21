@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AIRE Build — Build Cycle Flowchart (v2, style-guide aligned)
+  Hand-crafted SVG. Follows 3Pillar diagram style guide:
+    Colors: #1B242B text/headers  #DFF3F8 phase bg  #FFFFFF activity fill
+            #FCFCD3/#D4D03A input  #EAF7F3/#6CC4B0 output
+    Font:   Helvetica Neue, Arial, sans-serif
+    Edges:  #4A5568, 2px solid, orthogonal routing
+  Layout:   800 × 768  ·  24px side margins  ·  752px content width
+    3-box rows: w=240, gap=16  (3×240 + 2×16 = 752)
+    4-box rows: w=176, gap=16  (4×176 + 3×16 = 752)
+-->
+<svg viewBox="0 0 800 768" xmlns="http://www.w3.org/2000/svg"
+     font-family="Helvetica Neue, Arial, sans-serif"
+     role="img" aria-label="Build Cycle Flowchart: detailed phase flow from Cycle Plan through Planning, Preparation, Build Workshop, and Wrap Up to Production Deployment with sub-activities and outputs">
+
+  <rect width="800" height="768" fill="#FFFFFF" rx="4"/>
+
+  <defs>
+    <!-- Arrow marker: tip aligns with line endpoint (refX=7 leaves 1px overhang) -->
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#4A5568"/>
+    </marker>
+  </defs>
+
+  <!-- ═══════════════════════════════════════════════════════
+       INPUT  Cycle Plan
+       y=20  h=56  bottom=76
+       ═══════════════════════════════════════════════════════ -->
+  <rect x="24" y="20" width="752" height="56" rx="8"
+        fill="#FCFCD3" stroke="#D4D03A" stroke-width="2"/>
+  <text x="400" y="44" font-size="15" font-weight="700"
+        fill="#1B242B" text-anchor="middle">Cycle Plan</text>
+  <text x="400" y="62" font-size="12"
+        fill="#4A5568" text-anchor="middle">from Discovery or prior cycle</text>
+
+  <!-- Arrow ↓ 76→92 -->
+  <line x1="400" y1="76" x2="400" y2="89"
+        stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PLANNING  ·  1–2 days
+       Header y=92  h=32  bottom=124
+       Section y=124  h=60  bottom=184
+       Boxes  y=132  h=44  center-y=154
+       3 boxes: x=24,280,536  cx=144,400,656
+       ═══════════════════════════════════════════════════════ -->
+  <rect x="0" y="92" width="800" height="32" fill="#1B242B"/>
+  <text x="400" y="113" font-size="13" font-weight="700"
+        fill="#FFFFFF" text-anchor="middle">Planning  ·  1–2 days</text>
+
+  <rect x="0" y="124" width="800" height="60" fill="#DFF3F8"/>
+
+  <rect x="24"  y="132" width="240" height="44" rx="6"
+        fill="#FFFFFF" stroke="#1B242B" stroke-width="1.5"/>
+  <text x="144" y="158" font-size="12" fill="#1B242B" text-anchor="middle">Agree scope &amp; outcomes</text>
+
+  <rect x="280" y="132" width="240" height="44" rx="6"
+        fill="#FFFFFF" stroke="#1B242B" stroke-width="1.5"/>
+  <text x="400" y="158" font-size="12" fill="#1B242B" text-anchor="middle">Identify needed stakeholders</text>
+
+  <rect x="536" y="132" width="240" height="44" rx="6"
+        fill="#FFFFFF" stroke="#1B242B" stroke-width="1.5"/>
+  <text x="656" y="158" font-size="12" fill="#1B242B" text-anchor="middle">Schedule workshop time</text>
+
+  <!-- Inter-box arrows (y=154) -->
+  <line x1="266" y1="154" x2="278" y2="154"
+        stroke="#4A5568" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="522" y1="154" x2="534" y2="154"
+        stroke="#4A5568" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Arrow ↓ 184→200 -->
+  <line x1="400" y1="184" x2="400" y2="197"
+        stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ═══════════════════════════════════════════════════════
+       OUTPUT  Cycle Plan
+       y=200  h=44  bottom=244
+       ═══════════════════════════════════════════════════════ -->
+  <rect x="24" y="200" width="752" height="44" rx="8"
+        fill="#EAF7F3" stroke="#6CC4B0" stroke-width="2"/>
+  <text x="400" y="227" font-size="14" font-weight="600"
+        fill="#1B242B" text-anchor="middle">Cycle Plan</text>
+
+  <!-- Arrow ↓ 244→260 -->
+  <line x1="400" y1="244" x2="400" y2="257"
+        stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PREPARATION  ·  2–5 days
+       Header y=260  h=32  bottom=292
+       Section y=292  h=60  bottom=352
+       Boxes  y=300  h=44  center-y=322
+       4 boxes: x=24,216,408,600  cx=112,304,496,688
+       ═══════════════════════════════════════════════════════ -->
+  <rect x="0" y="260" width="800" height="32" fill="#1B242B"/>
+  <text x="400" y="281" font-size="13" font-weight="700"
+        fill="#FFFFFF" text-anchor="middle">Preparation  ·  2–5 days</text>
+
+  <rect x="0" y="292" width="800" height="60" fill="#DFF3F8"/>
+
+  <rect x="24"  y="300" width="176" height="44" rx="6"
+        fill="#FFFFFF" stroke="#1B242B" stroke-width="1.5"/>
+  <text x="112" y="319" font-size="11" fill="#1B242B" text-anchor="middle">Review scope</text>
+  <text x="112" y="333" font-size="11" fill="#1B242B" text-anchor="middle">details</text>
+
+  <rect x="216" y="300" width="176" height="44" rx="6"
+        fill="#FFFFFF" stroke="#1B242B" stroke-width="1.5"/>
+  <text x="304" y="319" font-size="11" fill="#1B242B" text-anchor="middle">Analyze</text>
+  <text x="304" y="333" font-size="11" fill="#1B242B" text-anchor="middle">documentation</text>
+
+  <rect x="408" y="300" width="176" height="44" rx="6"
+        fill="#FFFFFF" stroke="#1B242B" stroke-width="1.5"/>
+  <text x="496" y="319" font-size="11" fill="#1B242B" text-anchor="middle">Transfer prototype</text>
+  <text x="496" y="333" font-size="11" fill="#1B242B" text-anchor="middle">to code</text>
+
+  <rect x="600" y="300" width="176" height="44" rx="6"
+        fill="#FFFFFF" stroke="#1B242B" stroke-width="1.5"/>
+  <text x="688" y="319" font-size="11" fill="#1B242B" text-anchor="middle">Create loose</text>
+  <text x="688" y="333" font-size="11" fill="#1B242B" text-anchor="middle">agenda</text>
+
+  <!-- Inter-box arrows (y=322) -->
+  <line x1="202" y1="322" x2="214" y2="322"
+        stroke="#4A5568" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="394" y1="322" x2="406" y2="322"
+        stroke="#4A5568" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="586" y1="322" x2="598" y2="322"
+        stroke="#4A5568" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Arrow ↓ 352→368 -->
+  <line x1="400" y1="352" x2="400" y2="365"
+        stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ═══════════════════════════════════════════════════════
+       BUILD WORKSHOP  ·  2 full days + 4 half days
+       Header y=368  h=32  bottom=400
+       Section y=400  h=60  bottom=460
+       Boxes  y=408  h=44  center-y=430
+       4 boxes: x=24,216,408,600  cx=112,304,496,688
+       ═══════════════════════════════════════════════════════ -->
+  <rect x="0" y="368" width="800" height="32" fill="#1B242B"/>
+  <text x="400" y="389" font-size="13" font-weight="700"
+        fill="#FFFFFF" text-anchor="middle">Build Workshop  ·  2 full days + 4 half days</text>
+
+  <rect x="0" y="400" width="800" height="60" fill="#DFF3F8"/>
+
+  <rect x="24"  y="408" width="176" height="44" rx="6"
+        fill="#FFFFFF" stroke="#1B242B" stroke-width="1.5"/>
+  <text x="112" y="427" font-size="11" fill="#1B242B" text-anchor="middle">Intensive stakeholder</text>
+  <text x="112" y="441" font-size="11" fill="#1B242B" text-anchor="middle">sessions</text>
+
+  <rect x="216" y="408" width="176" height="44" rx="6"
+        fill="#FFFFFF" stroke="#1B242B" stroke-width="1.5"/>
+  <text x="304" y="427" font-size="11" fill="#1B242B" text-anchor="middle">Real-time code</text>
+  <text x="304" y="441" font-size="11" fill="#1B242B" text-anchor="middle">development</text>
+
+  <rect x="408" y="408" width="176" height="44" rx="6"
+        fill="#FFFFFF" stroke="#1B242B" stroke-width="1.5"/>
+  <text x="496" y="434" font-size="11" fill="#1B242B" text-anchor="middle">Design refinement</text>
+
+  <rect x="600" y="408" width="176" height="44" rx="6"
+        fill="#FFFFFF" stroke="#1B242B" stroke-width="1.5"/>
+  <text x="688" y="434" font-size="11" fill="#1B242B" text-anchor="middle">Acceptance validation</text>
+
+  <!-- Inter-box arrows (y=430) -->
+  <line x1="202" y1="430" x2="214" y2="430"
+        stroke="#4A5568" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="394" y1="430" x2="406" y2="430"
+        stroke="#4A5568" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="586" y1="430" x2="598" y2="430"
+        stroke="#4A5568" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Arrow ↓ 460→476 -->
+  <line x1="400" y1="460" x2="400" y2="473"
+        stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ═══════════════════════════════════════════════════════
+       OUTPUT  Working Code + Test Suite
+       y=476  h=44  bottom=520
+       ═══════════════════════════════════════════════════════ -->
+  <rect x="24" y="476" width="752" height="44" rx="8"
+        fill="#EAF7F3" stroke="#6CC4B0" stroke-width="2"/>
+  <text x="400" y="503" font-size="14" font-weight="600"
+        fill="#1B242B" text-anchor="middle">Working Code + Test Suite</text>
+
+  <!-- Arrow ↓ 520→536 -->
+  <line x1="400" y1="520" x2="400" y2="533"
+        stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ═══════════════════════════════════════════════════════
+       WRAP UP  ·  2–3 days
+       Header y=536  h=32  bottom=568
+       Section y=568  h=60  bottom=628
+       Boxes  y=576  h=44  center-y=598
+       3 boxes: x=24,280,536  cx=144,400,656
+       ═══════════════════════════════════════════════════════ -->
+  <rect x="0" y="536" width="800" height="32" fill="#1B242B"/>
+  <text x="400" y="557" font-size="13" font-weight="700"
+        fill="#FFFFFF" text-anchor="middle">Wrap Up  ·  2–3 days</text>
+
+  <rect x="0" y="568" width="800" height="60" fill="#DFF3F8"/>
+
+  <rect x="24"  y="576" width="240" height="44" rx="6"
+        fill="#FFFFFF" stroke="#1B242B" stroke-width="1.5"/>
+  <text x="144" y="602" font-size="12" fill="#1B242B" text-anchor="middle">Fix loose ends</text>
+
+  <rect x="280" y="576" width="240" height="44" rx="6"
+        fill="#FFFFFF" stroke="#1B242B" stroke-width="1.5"/>
+  <text x="400" y="602" font-size="12" fill="#1B242B" text-anchor="middle">Organize documentation</text>
+
+  <rect x="536" y="576" width="240" height="44" rx="6"
+        fill="#FFFFFF" stroke="#1B242B" stroke-width="1.5"/>
+  <text x="656" y="602" font-size="12" fill="#1B242B" text-anchor="middle">Prepare for deployment</text>
+
+  <!-- Inter-box arrows (y=598) -->
+  <line x1="266" y1="598" x2="278" y2="598"
+        stroke="#4A5568" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="522" y1="598" x2="534" y2="598"
+        stroke="#4A5568" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Arrow ↓ 628→644 -->
+  <line x1="400" y1="628" x2="400" y2="641"
+        stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ═══════════════════════════════════════════════════════
+       OUTPUT  Release Notes + Updated Artifacts
+       y=644  h=44  bottom=688
+       ═══════════════════════════════════════════════════════ -->
+  <rect x="24" y="644" width="752" height="44" rx="8"
+        fill="#EAF7F3" stroke="#6CC4B0" stroke-width="2"/>
+  <text x="400" y="671" font-size="14" font-weight="600"
+        fill="#1B242B" text-anchor="middle">Release Notes + Updated Artifacts</text>
+
+  <!-- Arrow ↓ 688→704 -->
+  <line x1="400" y1="688" x2="400" y2="701"
+        stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ═══════════════════════════════════════════════════════
+       OUTPUT  Production Deployment
+       y=704  h=44  bottom=748
+       ═══════════════════════════════════════════════════════ -->
+  <rect x="24" y="704" width="752" height="44" rx="8"
+        fill="#EAF7F3" stroke="#6CC4B0" stroke-width="2"/>
+  <text x="400" y="731" font-size="14" font-weight="600"
+        fill="#1B242B" text-anchor="middle">Production Deployment</text>
+
+</svg>

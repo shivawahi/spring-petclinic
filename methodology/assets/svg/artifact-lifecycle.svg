@@ -1,0 +1,44 @@
+<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif" role="img" aria-label="Artifact Lifecycle: Discovery outputs flow through Build Cycles into Production, with Delivery Metrics feedback">
+  <!-- White background — ensures readability in both light and dark mode -->
+  <rect width="720" height="300" fill="#FFFFFF"/>
+  <!-- Discovery Phase -->
+  <rect x="10" y="110" width="110" height="80" rx="6" fill="#FCFCD3" stroke="#D4D03A" stroke-width="2"/>
+  <text x="65" y="144" font-size="13" font-weight="700" fill="#1B242B" text-anchor="middle">Discovery</text>
+  <text x="65" y="161" font-size="11" fill="#4A5568" text-anchor="middle">Phase</text>
+  <!-- Arrow from Discovery to artifacts -->
+  <path d="M120 150 L148 150" stroke="#4A5568" stroke-width="2"/>
+  <polygon points="145,144 157,150 145,156" fill="#4A5568"/>
+  <!-- Discovery Outputs column header -->
+  <text x="248" y="14" font-size="11" font-weight="700" fill="#4A5568" text-anchor="middle">Discovery Outputs</text>
+  <!-- 5 artifact boxes -->
+  <rect x="158" y="22" width="180" height="30" rx="4" fill="#DFF3F8" stroke="#80DBEB" stroke-width="1.5"/>
+  <text x="248" y="42" font-size="11" fill="#1B242B" text-anchor="middle">Project Vision</text>
+  <rect x="158" y="60" width="180" height="30" rx="4" fill="#DFF3F8" stroke="#80DBEB" stroke-width="1.5"/>
+  <text x="248" y="80" font-size="11" fill="#1B242B" text-anchor="middle">UI Prototype (Figma)</text>
+  <rect x="158" y="98" width="180" height="30" rx="4" fill="#DFF3F8" stroke="#80DBEB" stroke-width="1.5"/>
+  <text x="248" y="118" font-size="11" fill="#1B242B" text-anchor="middle">Functional Scope</text>
+  <rect x="158" y="136" width="180" height="30" rx="4" fill="#DFF3F8" stroke="#80DBEB" stroke-width="1.5"/>
+  <text x="248" y="156" font-size="11" fill="#1B242B" text-anchor="middle">Architecture</text>
+  <rect x="158" y="174" width="180" height="30" rx="4" fill="#DFF3F8" stroke="#80DBEB" stroke-width="1.5"/>
+  <text x="248" y="194" font-size="11" fill="#1B242B" text-anchor="middle">Discovery Schedule</text>
+  <!-- Arrow from artifacts to Build Cycles -->
+  <path d="M338 133 L368 133" stroke="#4A5568" stroke-width="2"/>
+  <polygon points="365,127 377,133 365,139" fill="#4A5568"/>
+  <!-- Build Cycles box -->
+  <rect x="376" y="83" width="140" height="100" rx="6" fill="#C5E8E1" stroke="#6CC4B0" stroke-width="2"/>
+  <text x="446" y="125" font-size="13" font-weight="700" fill="#1B242B" text-anchor="middle">Build Cycles</text>
+  <text x="446" y="147" font-size="10" fill="#4A5568" text-anchor="middle">Iterative delivery</text>
+  <text x="446" y="162" font-size="10" fill="#4A5568" text-anchor="middle">~2–3 weeks each</text>
+  <!-- Arrow from Build Cycles to Production -->
+  <path d="M516 133 L546 133" stroke="#4A5568" stroke-width="2"/>
+  <polygon points="543,127 555,133 543,139" fill="#4A5568"/>
+  <!-- Production Code box -->
+  <rect x="554" y="100" width="130" height="66" rx="6" fill="#EAF7F3" stroke="#6CC4B0" stroke-width="2"/>
+  <text x="619" y="128" font-size="13" font-weight="700" fill="#1B242B" text-anchor="middle">Production</text>
+  <text x="619" y="146" font-size="13" font-weight="700" fill="#1B242B" text-anchor="middle">Code</text>
+  <!-- Delivery Metrics feedback loop (dashed) -->
+  <path d="M619 166 L619 260 L446 260 L446 183" fill="none" stroke="#4A5568" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <polygon points="441,181 446,171 451,181" fill="#4A5568"/>
+  <rect x="504" y="248" width="144" height="26" rx="4" fill="#EAF7F3" stroke="#6CC4B0" stroke-width="1"/>
+  <text x="576" y="265" font-size="10" fill="#4A5568" text-anchor="middle">Delivery Metrics</text>
+</svg>

@@ -1,0 +1,99 @@
+# AIRE Build - BitBucket Pipelines Configuration
+#
+# This is a reference implementation for BitBucket Pipelines that equivalent
+# to aire-build's GitHub Actions workflows. Use this as a template for
+# downstream repos hosted on BitBucket.
+#
+# For BitBucket-specific setup, see:
+# - .ai/rules/scm-developer-setup.md for authentication
+# - .ai/guides/ci-cd-extensibility.md for extension patterns
+#
+# To use this in a downstream repo:
+# 1. Copy this file to the root of your BitBucket repo
+# 2. Commit and push
+# 3. BitBucket Pipelines will automatically detect and run it on commits/PRs
+# 4. See "Extending aire-build CI/CD > BitBucket Pipelines" in
+#    .ai/guides/ci-cd-extensibility.md for how to add custom checks
+
+# Node.js image — override per repo by editing this line.
+# Examples:
+#   node:24            (latest Node 24.x — does not upgrade to 25)
+#   node:24.15.0       (exact version pin)
+#   node:24-alpine     (smaller image)
+# Avoid `node:latest` and `node:lts` — they jump major versions without notice.
+image: node:24
+
+definitions:
+  # aire-build base checks (shared step definitions)
+  steps:
+    - step: &markdown-lint
+        name: Markdown Lint
+        script:
+          - npm ci
+          - npm run lint
+          - npm run format
+
+    - step: &secrets-scan
+        name: Secrets Scan
+        script:
+          - apt-get update && apt-get install -y curl
+          - |
+            VERSION=v8.21.2
+            curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/${VERSION}/gitleaks_${VERSION#v}_linux_x64.tar.gz" \
+              | tar -xz -C /usr/local/bin gitleaks
+          - gitleaks detect --source . --config .gitleaks.toml --redact --log-level info
+
+pipelines:
+  default:
+    # aire-build checks (run sequentially)
+    - step: *markdown-lint
+    - step: *secrets-scan
+
+  # Example: Add custom checks alongside aire-build checks
+  # Uncomment and customize as needed for your repo:
+  #
+  # custom:
+  #   - step: *markdown-lint
+  #   - step: *secrets-scan
+  #   - step: &eslint
+  #       name: ESLint
+  #       script:
+  #         - npm ci
+  #         - npm run lint:js
+  #   - step: &tests
+  #       name: Unit Tests
+  #       script:
+  #         - npm ci
+  #         - npm test
+
+  # Pull request-specific pipeline (runs on PR events)
+  pull-requests:
+    '**':
+      - step: *markdown-lint
+      - step: *secrets-scan
+      # Add your custom PR checks here
+
+  # Branch-specific pipelines (customize as needed)
+  branches:
+    main:
+      - step: *markdown-lint
+      - step: *secrets-scan
+      # Typically add deploy/release steps here
+      # - step:
+      #     name: Deploy to Production
+      #     trigger: manual
+      #     script:
+      #       - npm run deploy:prod
+
+# Step definitions can be referenced with the & anchor syntax above.
+# To add a step, define it with a unique anchor name:
+#
+# - step: &my-check
+#     name: My Custom Check
+#     script:
+#       - your-command-here
+#
+# Then reference it in the pipelines section with * (e.g., *my-check)
+#
+# For more on BitBucket Pipelines syntax:
+# https://support.atlassian.com/bitbucket-cloud/docs/build-configuration-reference/

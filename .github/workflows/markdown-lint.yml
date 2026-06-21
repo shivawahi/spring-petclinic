@@ -1,0 +1,58 @@
+# AIRE Build - Markdown Linting & Formatting CI
+# Checks all markdown files for lint violations and formatting consistency.
+# Runs check-only (no auto-fix) — contributors must fix locally.
+#
+# This workflow can be called by downstream repos as a reusable workflow:
+#   uses: 3PillarGlobal/aire-build/.github/workflows/markdown-lint.yml@main
+
+name: Markdown Lint
+
+on:
+  push:
+    branches: ["*"]
+    paths:
+      - "**/*.md"
+      - ".markdownlint-cli2.jsonc"
+      - ".prettierrc.json"
+      - ".prettierignore"
+      - "package.json"
+      - ".github/workflows/markdown-lint.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "**/*.md"
+      - ".markdownlint-cli2.jsonc"
+      - ".prettierrc.json"
+      - ".prettierignore"
+      - "package.json"
+      - ".github/workflows/markdown-lint.yml"
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      node-version:
+        description: "Node.js version to use (semver). Examples: '24', '24.15.0'. Avoid 'latest' — it will jump to Node 25. Alpine variants are Docker-only; do not use here."
+        required: false
+        default: "24"
+        type: string
+
+jobs:
+  lint:
+    name: Lint & format check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version }}
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run markdownlint
+        run: npm run lint
+
+      - name: Check prettier formatting
+        run: npm run format

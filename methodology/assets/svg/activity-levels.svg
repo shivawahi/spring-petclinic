@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AIRE Build — Activity Levels by Phase
+  Recreated from activity-levels.png as crisp SVG.
+  Shows Principal Team (top, cyan) and Stakeholder (bottom, teal) engagement
+  across Planning, Preparation, Build, and Wrap Up phases.
+-->
+<svg viewBox="0 0 660 340" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif" role="img" aria-label="Activity Levels: Principal Team and Stakeholder engagement intensity across Planning, Preparation, Build, and Wrap Up phases">
+
+  <!-- Background -->
+  <rect width="660" height="340" fill="#FFFFFF" rx="4"/>
+
+  <!-- Y-axis label -->
+  <text x="16" y="170" font-size="12" fill="#4A5568" text-anchor="middle"
+        transform="rotate(-90 16 170)">Level of Activity</text>
+
+  <!-- Phase bar (center horizontal) -->
+  <rect x="50" y="160" width="580" height="28" fill="#1B242B" rx="2"/>
+  <text x="122" y="178" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="600">Planning</text>
+  <text x="262" y="178" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="600">Preparation</text>
+  <text x="430" y="178" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="600">Build</text>
+  <text x="575" y="178" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="600">Wrap Up</text>
+
+  <!-- Phase dividers on bar -->
+  <line x1="190" y1="160" x2="190" y2="188" stroke="#4A5568" stroke-width="1"/>
+  <line x1="335" y1="160" x2="335" y2="188" stroke="#4A5568" stroke-width="1"/>
+  <line x1="500" y1="160" x2="500" y2="188" stroke="#4A5568" stroke-width="1"/>
+
+  <!-- Principal Team area (above bar) — stepped polygon -->
+  <polygon points="
+    50,155  50,120  190,120  190,100  335,100
+    335,50  500,50  500,80  630,80  630,155
+  " fill="#DFF3F8" stroke="#80DBEB" stroke-width="2"/>
+
+  <!-- Stakeholder area (below bar) — stepped polygon -->
+  <polygon points="
+    50,193  50,230  190,230  190,250  335,250
+    335,300  500,300  500,260  630,260  630,193
+  " fill="#EAF7F3" stroke="#6CC4B0" stroke-width="2"/>
+
+  <!-- Labels -->
+  <text x="70" y="52" font-size="14" fill="#1B242B" font-weight="600">Principal Team</text>
+  <text x="70" y="310" font-size="14" fill="#1B242B" font-weight="600">Stakeholders</text>
+
+</svg>

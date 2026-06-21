@@ -1,0 +1,56 @@
+%% AIRE Build — Build Cycle Phase Flowchart
+%% Shows the sequential flow through a single Build Cycle with sub-activities and outputs.
+
+flowchart TD
+    classDef phase fill:#DFF3F8,stroke:#80DBEB,stroke-width:2px,color:#1B242B,font-weight:bold
+    classDef activity fill:#FFFFFF,stroke:#1B242B,stroke-width:1px,color:#1B242B
+    classDef output fill:#EAF7F3,stroke:#6CC4B0,stroke-width:2px,color:#1B242B
+    classDef input fill:#FCFCD3,stroke:#D4D03A,stroke-width:2px,color:#1B242B
+
+    START["Cycle Plan<br/><small>from Discovery or prior cycle</small>"]:::input
+
+    subgraph Planning["Planning (1-2 days)"]
+        P1["Agree scope & outcomes"]:::activity
+        P2["Identify needed stakeholders"]:::activity
+        P3["Schedule workshop time"]:::activity
+    end
+
+    subgraph Preparation["Preparation (2-5 days)"]
+        PR1["Review scope details"]:::activity
+        PR2["Analyze documentation"]:::activity
+        PR3["Transfer prototype to code"]:::activity
+        PR4["Create loose agenda"]:::activity
+    end
+
+    subgraph BuildWorkshop["Build Workshop (2 full + 4 half days)"]
+        BW1["Intensive stakeholder sessions"]:::activity
+        BW2["Real-time code development"]:::activity
+        BW3["Design refinement"]:::activity
+        BW4["Acceptance validation"]:::activity
+    end
+
+    subgraph WrapUp["Wrap Up (2-3 days)"]
+        WU1["Fix loose ends"]:::activity
+        WU2["Organize documentation"]:::activity
+        WU3["Prepare for deployment"]:::activity
+    end
+
+    CP_OUT["Cycle Plan"]:::output
+    CODE_OUT["Working Code +<br/>Test Suite"]:::output
+    REL_OUT["Release Notes +<br/>Updated Artifacts"]:::output
+    DEPLOY["Production<br/>Deployment"]:::output
+
+    START --> Planning
+    P1 --> P2 --> P3
+    Planning --> CP_OUT
+    CP_OUT --> Preparation
+    PR1 --> PR2 --> PR3 --> PR4
+    Preparation --> BuildWorkshop
+    BW1 --> BW2 --> BW3 --> BW4
+    BuildWorkshop --> CODE_OUT
+    CODE_OUT --> WrapUp
+    WU1 --> WU2 --> WU3
+    WrapUp --> REL_OUT
+    REL_OUT --> DEPLOY
+
+    class Planning,Preparation,BuildWorkshop,WrapUp phase

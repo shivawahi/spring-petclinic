@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" role="img"
+     aria-label="Dual Ownership Model: 3Pillar Background IP and Client Work Product"
+     font-family="Helvetica Neue, Arial, sans-serif">
+  <!--
+    Dual Ownership Model — AIRE Build Legal Guidelines
+    Colors: #1B242B text  #DFF3F8/#80DBEB Background IP (cyan)
+            #EAF7F3/#6CC4B0 Work Product (teal)  #FCFCD3/#D4D03A terms (yellow)
+    Font:   Helvetica Neue, Arial, sans-serif
+    Layout: 880 x 460  ·  24px side margins  ·  832px content width
+  -->
+  <title>Dual Ownership Model</title>
+  <desc>Two types of intellectual property in AIRE Build projects: 3Pillar Background IP (methodology, framework, templates — always retained by 3Pillar) and Client Work Product (custom code, integrations — owned by client upon payment). Background IP is licensed non-exclusively for integrated use only.</desc>
+
+  <!-- White background — ensures readability in both light and dark mode -->
+  <rect width="880" height="460" fill="#FFFFFF"/>
+
+  <!-- ===== Title ===== -->
+  <text x="440" y="32" text-anchor="middle"
+        font-size="18" font-weight="700" fill="#1B242B">Dual Ownership Model</text>
+  <text x="440" y="50" text-anchor="middle"
+        font-size="11" font-weight="400" fill="#718096">Two distinct IP types governed by the Master Services Agreement (MSA)</text>
+
+  <!-- ===== Left Column: 3Pillar Background IP ===== -->
+  <g id="background-ip">
+    <rect x="24" y="68" width="360" height="264" rx="8" fill="#DFF3F8" stroke="#80DBEB" stroke-width="2"/>
+
+    <!-- Header -->
+    <text x="204" y="94" text-anchor="middle"
+          font-size="15" font-weight="700" fill="#1B242B">3Pillar Background IP</text>
+
+    <!-- Ownership badge -->
+    <rect x="74" y="104" width="260" height="24" rx="12" fill="#80DBEB" fill-opacity="0.3"/>
+    <text x="204" y="120" text-anchor="middle"
+          font-size="10" font-weight="700" fill="#1B242B">Owned by 3Pillar Global — always retained</text>
+
+    <!-- Separator -->
+    <line x1="48" y1="136" x2="360" y2="136" stroke="#80DBEB" stroke-width="1" opacity="0.5"/>
+
+    <!-- Content list -->
+    <text x="56" y="156" font-size="11" font-weight="400" fill="#1B242B">&#x2022;  AIRE methodology documentation</text>
+    <text x="56" y="174" font-size="11" font-weight="400" fill="#1B242B">&#x2022;  Framework &amp; agentic workflow logic</text>
+    <text x="56" y="192" font-size="11" font-weight="400" fill="#1B242B">&#x2022;  Templates &amp; configuration files</text>
+    <text x="56" y="210" font-size="11" font-weight="400" fill="#1B242B">&#x2022;  Agent definitions (AGENTS.md)</text>
+    <text x="56" y="228" font-size="11" font-weight="400" fill="#1B242B">&#x2022;  Build cycle processes &amp; patterns</text>
+    <text x="56" y="246" font-size="11" font-weight="400" fill="#1B242B">&#x2022;  Discovery phase templates</text>
+
+    <!-- Bottom separator -->
+    <line x1="48" y1="264" x2="360" y2="264" stroke="#80DBEB" stroke-width="1" opacity="0.5"/>
+
+    <!-- Footer -->
+    <text x="204" y="284" text-anchor="middle"
+          font-size="10" font-weight="600" fill="#4A5568">File header: Proprietary &#x2013; 3Pillar Background IP</text>
+    <text x="204" y="300" text-anchor="middle"
+          font-size="9" font-weight="400" fill="#718096">Cannot be extracted, decoupled, or redistributed</text>
+  </g>
+
+  <!-- ===== Center: License Arrow ===== -->
+  <g id="license-arrow">
+    <text x="440" y="162" text-anchor="middle"
+          font-size="10" font-weight="700" fill="#4A5568">LICENSE</text>
+    <line x1="384" y1="180" x2="490" y2="180" stroke="#4A5568" stroke-width="2"/>
+    <polygon points="496,180 488,174 488,186" fill="#4A5568"/>
+    <text x="440" y="198" text-anchor="middle"
+          font-size="9" font-weight="400" fill="#718096" font-style="italic">integrated use only</text>
+  </g>
+
+  <!-- ===== Right Column: Client Work Product ===== -->
+  <g id="work-product">
+    <rect x="496" y="68" width="360" height="264" rx="8" fill="#EAF7F3" stroke="#6CC4B0" stroke-width="2"/>
+
+    <!-- Header -->
+    <text x="676" y="94" text-anchor="middle"
+          font-size="15" font-weight="700" fill="#1B242B">Client Work Product</text>
+
+    <!-- Ownership badge -->
+    <rect x="546" y="104" width="260" height="24" rx="12" fill="#6CC4B0" fill-opacity="0.3"/>
+    <text x="676" y="120" text-anchor="middle"
+          font-size="10" font-weight="700" fill="#1B242B">Owned by Client — upon full payment</text>
+
+    <!-- Separator -->
+    <line x1="520" y1="136" x2="832" y2="136" stroke="#6CC4B0" stroke-width="1" opacity="0.5"/>
+
+    <!-- Content list -->
+    <text x="520" y="156" font-size="11" font-weight="400" fill="#1B242B">&#x2022;  Custom business logic &amp; features</text>
+    <text x="520" y="174" font-size="11" font-weight="400" fill="#1B242B">&#x2022;  Client-specific UI components</text>
+    <text x="520" y="192" font-size="11" font-weight="400" fill="#1B242B">&#x2022;  Integration code with client systems</text>
+    <text x="520" y="210" font-size="11" font-weight="400" fill="#1B242B">&#x2022;  Client-specific documentation</text>
+    <text x="520" y="228" font-size="11" font-weight="400" fill="#1B242B">&#x2022;  Test suites for custom features</text>
+    <text x="520" y="246" font-size="11" font-weight="400" fill="#1B242B">&#x2022;  Deployment scripts (client infra)</text>
+
+    <!-- Bottom separator -->
+    <line x1="520" y1="264" x2="832" y2="264" stroke="#6CC4B0" stroke-width="1" opacity="0.5"/>
+
+    <!-- Footer -->
+    <text x="676" y="284" text-anchor="middle"
+          font-size="10" font-weight="600" fill="#4A5568">File header: Work Product &#x2013; {{CLIENT_NAME}}</text>
+    <text x="676" y="300" text-anchor="middle"
+          font-size="9" font-weight="400" fill="#718096">Client can modify, distribute, sublicense after payment</text>
+  </g>
+
+  <!-- ===== Bottom Banner: License Terms ===== -->
+  <g id="license-terms">
+    <rect x="24" y="348" width="832" height="92" rx="8" fill="#FCFCD3" stroke="#D4D03A" stroke-width="2"/>
+
+    <text x="440" y="374" text-anchor="middle"
+          font-size="13" font-weight="700" fill="#1B242B">Client License to Background IP (per MSA)</text>
+
+    <!-- Term 1: Non-exclusive -->
+    <text x="163" y="400" text-anchor="middle"
+          font-size="11" font-weight="600" fill="#1B242B">Non-exclusive</text>
+    <text x="163" y="416" text-anchor="middle"
+          font-size="9" font-weight="400" fill="#4A5568">Perpetual, royalty-free</text>
+
+    <!-- Separator -->
+    <line x1="301" y1="390" x2="301" y2="424" stroke="#D4D03A" stroke-width="1" opacity="0.6"/>
+
+    <!-- Term 2: Integrated Use Only -->
+    <text x="440" y="400" text-anchor="middle"
+          font-size="11" font-weight="600" fill="#1B242B">Integrated Use Only</text>
+    <text x="440" y="416" text-anchor="middle"
+          font-size="9" font-weight="400" fill="#4A5568">Solely as part of the Work Product</text>
+
+    <!-- Separator -->
+    <line x1="578" y1="390" x2="578" y2="424" stroke="#D4D03A" stroke-width="1" opacity="0.6"/>
+
+    <!-- Term 3: No Extraction -->
+    <text x="717" y="400" text-anchor="middle"
+          font-size="11" font-weight="600" fill="#1B242B">No Extraction</text>
+    <text x="717" y="416" text-anchor="middle"
+          font-size="9" font-weight="400" fill="#4A5568">Cannot decouple or redistribute</text>
+  </g>
+</svg>
